@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Maquette UI — ViagerScope (MVP)</title>
+<style>
+:root{
+  --bleu:#2E75B6; --bleu-f:#1d4e7a; --vert:#27AE60; --orange:#E67E22; --rouge:#E74C3C;
+  --violet:#8E44AD; --gris:#6b7280; --fond:#f4f6f9; --carte:#ffffff; --bord:#e2e6ec; --txt:#1a1a1a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--fond);color:var(--txt);font-size:14px;line-height:1.45}
+header{background:var(--bleu-f);color:#fff;padding:14px 28px;display:flex;align-items:baseline;gap:14px}
+header h1{font-size:19px;margin:0;font-weight:700}
+header span{font-size:12px;opacity:.8}
+.bandeau{background:#fff8e6;border-bottom:1px solid #eadfb8;color:#7a5c00;font-size:12px;padding:6px 28px}
+.page{max-width:1240px;margin:22px auto;padding:0 20px;display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:18px}
+h2{font-size:14px;margin:0 0 12px;color:var(--bleu-f);text-transform:uppercase;letter-spacing:.4px}
+h3{font-size:13px;margin:16px 0 8px}
+/* ── Formulaire ── */
+.form label{display:block;font-size:12px;color:var(--gris);margin:10px 0 3px}
+.form input,.form select{width:100%;padding:7px 9px;border:1px solid var(--bord);border-radius:6px;font-size:13px;background:#fbfcfe}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.section-form{border-top:1px solid var(--bord);margin-top:14px;padding-top:6px}
+.section-form:first-of-type{border-top:none;margin-top:0}
+.btn{width:100%;margin-top:18px;background:var(--bleu);color:#fff;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:600;cursor:pointer}
+details{margin-top:12px;font-size:12px;color:var(--gris)}
+details summary{cursor:pointer;font-weight:600}
+/* ── Résultats ── */
+.resultats{display:flex;flex-direction:column;gap:20px}
+.entete-score{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center}
+.jauge{position:relative;width:170px;height:110px;margin:0 auto}
+.verdict{font-weight:700;font-size:15px;color:var(--orange)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.kpi{background:#f8fafc;border:1px solid var(--bord);border-radius:8px;padding:12px 14px}
+.kpi .val{font-size:21px;font-weight:700}
+.kpi .lib{font-size:11.5px;color:var(--gris);margin-bottom:2px}
+.kpi .sous{font-size:11px;color:var(--gris)}
+.fiab{font-size:10.5px;padding:1px 7px;border-radius:9px;background:#e8f5ec;color:var(--vert);font-weight:600}
+/* barres */
+.ligne-barre{display:grid;grid-template-columns:170px 1fr 88px;gap:10px;align-items:center;margin:8px 0;font-size:12.5px}
+.piste{background:#eef1f5;border-radius:5px;height:13px;position:relative}
+.rempli{height:13px;border-radius:5px}
+.poids{color:var(--gris);font-size:11px}
+/* alertes */
+.alerte{display:flex;gap:10px;padding:10px 13px;border-radius:8px;margin:8px 0;font-size:12.5px;align-items:flex-start}
+.alerte b{display:block;font-size:12.5px}
+.a-info{background:#eaf2fb;border:1px solid #c8ddf3}
+.a-warn{background:#fdf3e7;border:1px solid #f3ddc0}
+.badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;white-space:nowrap;margin-top:1px}
+.b-info{background:var(--bleu);color:#fff}
+.b-warn{background:var(--orange);color:#fff}
+table.stress{width:100%;border-collapse:collapse;font-size:12.5px}
+table.stress th,table.stress td{border:1px solid var(--bord);padding:7px 10px;text-align:center}
+table.stress th{background:#f0f4f8;font-weight:600}
+.hypotheses{font-size:11.5px;color:var(--gris);line-height:1.6}
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+footer{max-width:1240px;margin:6px auto 40px;padding:0 20px;font-size:11px;color:var(--gris)}
+.pastille{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+@media(max-width:980px){.page{grid-template-columns:1fr}.deux-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ViagerScope</h1>
+  <span>Objectiver et fiabiliser un investissement viager — MVP · Consulting Project EPITECH DIGI5</span>
+</header>
+<div class="bandeau">⚠ MAQUETTE STATIQUE — données d'exemple (femme 78 ans, appartement 62 m² à Nantes, viager occupé). Les valeurs seront calculées par le moteur actuariel.</div>
+
+<div class="page">
+
+  <!-- ═══════ COLONNE FORMULAIRE ═══════ -->
+  <div class="carte form">
+    <h2>1 · L'annonce à analyser</h2>
+
+    <div class="section-form">
+      <h3>Le bien</h3>
+      <label>Commune ou code postal</label>
+      <input value="44000 — Nantes"/>
+      <div class="duo">
+        <div><label>Type</label><select><option>Appartement</option><option>Maison</option></select></div>
+        <div><label>Surface (m²)</label><input value="62"/></div>
+      </div>
+      <div class="duo">
+        <div><label>État du bien</label><select><option>Correct</option></select></div>
+        <div><label>DPE</label><select><option>Inconnu</option></select></div>
+      </div>
+      <label>Valeur du bien si vous la connaissez (optionnel)</label>
+      <input placeholder="Sinon estimée automatiquement (DVF)"/>
+    </div>
+
+    <div class="section-form">
+      <h3>Le contrat proposé</h3>
+      <div class="duo">
+        <div><label>Type de viager</label><select><option>Occupé</option><option>Libre</option><option>À terme</option></select></div>
+        <div><label>Indexation rente (%/an)</label><input value="1,0"/></div>
+      </div>
+      <div class="duo">
+        <div><label>Bouquet (€)</label><input value="60 000"/></div>
+        <div><label>Rente mensuelle (€)</label><input value="800"/></div>
+      </div>
+      <label>Qui paie la taxe foncière ?</label>
+      <select><option>Je ne sais pas encore</option><option>Vendeur</option><option>Acheteur</option></select>
+    </div>
+
+    <div class="section-form">
+      <h3>Le(s) vendeur(s)</h3>
+      <div class="duo">
+        <div><label>Nombre de têtes</label><select><option>1</option><option>2</option></select></div>
+        <div><label>Réversion (si 2)</label><select><option>100 %</option><option>60 %</option></select></div>
+      </div>
+      <div class="duo">
+        <div><label>Âge</label><input value="78"/></div>
+        <div><label>Sexe</label><select><option>Femme</option><option>Homme</option></select></div>
+      </div>
+    </div>
+
+    <details>
+      <summary>Paramètres avancés</summary>
+      <label>Taux d'actualisation : 4 % · Revalorisation du bien : 0 % (conservateur) · Scénario mortalité : central · 10 000 simulations</label>
+    </details>
+
+    <button class="btn">Analyser cette annonce</button>
+  </div>
+
+  <!-- ═══════ COLONNE RÉSULTATS ═══════ -->
+  <div class="resultats">
+
+    <!-- Score + KPI -->
+    <div class="carte">
+      <h2>2 · Verdict global</h2>
+      <div class="entete-score">
+        <div>
+          <svg class="jauge" viewBox="0 0 170 110">
+            <path d="M 15 100 A 70 70 0 0 1 155 100" fill="none" stroke="#eef1f5" stroke-width="16" stroke-linecap="round"/>
+            <path d="M 15 100 A 70 70 0 0 1 88 30" fill="none" stroke="#E67E22" stroke-width="16" stroke-linecap="round"/>
+            <text x="85" y="82" text-anchor="middle" font-size="30" font-weight="700" fill="#1a1a1a">53</text>
+            <text x="85" y="99" text-anchor="middle" font-size="10" fill="#6b7280">/ 100</text>
+          </svg>
+        </div>
+        <div>
+          <div class="verdict">● Standard — des points à négocier ou à vérifier</div>
+          <div style="font-size:12.5px;color:var(--gris);margin-top:6px">
+            Cette annonce est <b>proche du juste prix actuariel</b> (−2 % vs barème) — donc <b>plus chère que le marché observé</b>
+            (68<sup>e</sup> percentile : la majorité des annonces se négocient nettement sous le barème).
+            Le risque de longévité est modéré mais réel : <b>38 % de probabilité</b> que le coût dépasse la valeur occupée du bien.
+          </div>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="lib">Coût total probable (médian) <span class="fiab">robuste</span></div>
+          <div class="val">155 k€</div>
+          <div class="sous">fourchette : 112 k€ (P10) → 197 k€ (P90) · pire cas VaR 95 % : 207 k€</div>
+        </div>
+        <div class="kpi">
+          <div class="lib">Rendement (TRI médian) <span class="fiab">robuste</span></div>
+          <div class="val">4,5 %</div>
+          <div class="sous">de 0,3 % (longue survie) à 18 % (courte) · hors revalorisation du bien</div>
+        </div>
+        <div class="kpi">
+          <div class="lib">Position vs marché</div>
+          <div class="val">−2 %</div>
+          <div class="sous">rente vs juste prix actuariel · 68<sup>e</sup> percentile des 127 annonces observées</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Courbe de bascule -->
+    <div class="carte">
+      <h2>3 · Jusqu'à quand êtes-vous gagnant ?</h2>
+      <svg viewBox="0 0 860 330" style="width:100%" font-family="inherit">
+        <!-- zones -->
+        <rect x="60" y="18" width="330" height="252" fill="#27AE60" opacity="0.08"/>
+        <rect x="390" y="18" width="440" height="252" fill="#E74C3C" opacity="0.08"/>
+        <text x="225" y="36" font-size="12" font-weight="700" fill="#27AE60" text-anchor="middle">VOUS ÊTES GAGNANT</text>
+        <text x="610" y="36" font-size="12" font-weight="700" fill="#E74C3C" text-anchor="middle">VOUS ÊTES PERDANT (vs valeur occupée)</text>
+        <!-- grille + axes -->
+        <g stroke="#e2e6ec"><line x1="60" y1="270" x2="830" y2="270"/><line x1="60" y1="207" x2="830" y2="207"/><line x1="60" y1="144" x2="830" y2="144"/><line x1="60" y1="81" x2="830" y2="81"/></g>
+        <g font-size="10" fill="#6b7280">
+          <text x="54" y="274" text-anchor="end">0</text><text x="54" y="211" text-anchor="end">90 k€</text>
+          <text x="54" y="148" text-anchor="end">180 k€</text><text x="54" y="85" text-anchor="end">270 k€</text>
+        </g>
+        <!-- seuils -->
+        <line x1="60" y1="155" x2="830" y2="155" stroke="#8E44AD" stroke-width="2" stroke-dasharray="8 4"/>
+        <text x="826" y="150" font-size="10.5" fill="#8E44AD" text-anchor="end" font-weight="700">Valeur occupée : 165 k€ (référence)</text>
+        <line x1="60" y1="95" x2="830" y2="95" stroke="#9aa3af" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <text x="826" y="90" font-size="10.5" fill="#6b7280" text-anchor="end">Valeur libre : 250 k€</text>
+        <!-- courbe coût cumulé (0->30 ans ; x = 60 + t*25.67 ; y = 270 - cout/270000*189... calée sur exemple) -->
+        <path d="M 60 228 L 86 222 L 111 215 L 137 209 L 163 203 L 188 198 L 214 192 L 240 187 L 265 181 L 291 176 L 317 171 L 342 166 L 368 162 L 394 157 L 419 153 L 445 148 L 471 144 L 496 140 L 522 136 L 548 133 L 573 129 L 599 125 L 625 122 L 650 119 L 676 115 L 702 112"
+              fill="none" stroke="#2E75B6" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="708" y="108" font-size="11" fill="#2E75B6" font-weight="700">Coût cumulé actualisé</text>
+        <!-- espérance -->
+        <line x1="368" y1="18" x2="368" y2="270" stroke="#E67E22" stroke-width="1.5" stroke-dasharray="2 4"/>
+        <text x="368" y="287" font-size="10.5" fill="#E67E22" text-anchor="middle" font-weight="700">espérance de vie : 12 ans</text>
+        <!-- bascule -->
+        <circle cx="419" cy="154" r="7" fill="#E74C3C" stroke="#fff" stroke-width="2.5"/>
+        <line x1="419" y1="154" x2="419" y2="270" stroke="#E74C3C" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="330" y="176" width="180" height="48" rx="7" fill="#fff" stroke="#E74C3C" stroke-width="1.5"/>
+        <text x="420" y="196" font-size="12.5" font-weight="700" fill="#E74C3C" text-anchor="middle">Bascule : 14 ans</text>
+        <text x="420" y="213" font-size="11" fill="#1a1a1a" text-anchor="middle">P(vendeuse en vie) = 38 %</text>
+        <!-- axe X -->
+        <g font-size="10" fill="#6b7280">
+          <text x="60" y="304" text-anchor="middle">0</text><text x="188" y="304" text-anchor="middle">5 ans</text>
+          <text x="317" y="304" text-anchor="middle">10</text><text x="445" y="304" text-anchor="middle">15</text>
+          <text x="573" y="304" text-anchor="middle">20</text><text x="702" y="304" text-anchor="middle">25</text>
+          <text x="830" y="304" text-anchor="middle">30</text>
+        </g>
+        <text x="445" y="324" font-size="11.5" fill="#1a1a1a" text-anchor="middle" font-weight="600">Durée de survie du vendeur</text>
+      </svg>
+      <div style="background:#f8fafc;border:1px solid var(--bord);border-radius:8px;padding:10px 14px;font-size:13px;margin-top:8px">
+        <b>En une phrase :</b> cet investissement reste gagnant si la vendeuse décède avant <b>14 ans</b> (elle a 78 ans, son espérance est de 12 ans).
+        La probabilité qu'elle vive au-delà est de <b>38 %</b>. Face à la valeur <b>libre</b> du bien (250 k€), vous restez gagnant sur tout l'horizon simulé.
+        <span style="color:var(--gris)">· Probabilités d'atteinte : 10 ans → 62 % · 15 ans → 32 % · 20 ans → 11 % · 25 ans → 2 %</span>
+      </div>
+    </div>
+
+    <!-- Stress tests + décomposition -->
+    <div class="deux-col">
+      <div class="carte">
+        <h2>4 · Et si elle vit plus longtemps ?</h2>
+        <table class="stress">
+          <tr><th>Scénario</th><th>Durée</th><th>Coût total</th><th>TRI</th></tr>
+          <tr><td>Espérance de vie</td><td>12 ans</td><td>155 k€</td><td style="color:var(--vert);font-weight:700">4,5 %</td></tr>
+          <tr><td>Espérance + 5 ans</td><td>17 ans</td><td>185 k€</td><td style="color:var(--orange);font-weight:700">1,1 %</td></tr>
+          <tr><td>Jusqu'à 100 ans</td><td>22 ans</td><td>207 k€</td><td style="color:var(--rouge);font-weight:700">−0,7 %</td></tr>
+        </table>
+        <div style="font-size:11.5px;color:var(--gris);margin-top:8px">TRI hors revalorisation du bien. Curseur revalorisation (0–3 %/an) disponible dans les paramètres avancés — hypothèse spéculative signalée.</div>
+      </div>
+      <div class="carte">
+        <h2>5 · Détail du score</h2>
+        <div class="ligne-barre"><span><span class="pastille" style="background:var(--rouge)"></span>Prix vs marché</span><div class="piste"><div class="rempli" style="width:30%;background:var(--rouge)"></div></div><span><b>30</b>/100 <span class="poids">× 35 %</span></span></div>
+        <div class="ligne-barre"><span><span class="pastille" style="background:var(--orange)"></span>Risque de longévité</span><div class="piste"><div class="rempli" style="width:58%;background:var(--orange)"></div></div><span><b>58</b>/100 <span class="poids">× 30 %</span></span></div>
+        <div class="ligne-barre"><span><span class="pastille" style="background:var(--orange)"></span>Rendement</span><div class="piste"><div class="rempli" style="width:56%;background:var(--orange)"></div></div><span><b>56</b>/100 <span class="poids">× 20 %</span></span></div>
+        <div class="ligne-barre"><span><span class="pastille" style="background:var(--vert)"></span>Confiance données</span><div class="piste"><div class="rempli" style="width:95%;background:var(--vert)"></div></div><span><b>95</b>/100 <span class="poids">× 15 %</span></span></div>
+        <div style="font-size:11.5px;color:var(--gris);margin-top:8px">Le prix pèse le plus : cette annonce est au barème alors que le marché se négocie en dessous — <b>marge de négociation probable</b>.</div>
+      </div>
+    </div>
+
+    <!-- Alertes -->
+    <div class="carte">
+      <h2>6 · Points de vigilance avant de signer</h2>
+      <div class="alerte a-warn"><span class="badge b-warn">À CLARIFIER</span><div><b>Répartition des charges non précisée</b>Qui paie la taxe foncière et les gros travaux (art. 605-606) ? À fixer dans l'acte — impact direct sur votre rendement réel.</div></div>
+      <div class="alerte a-info"><span class="badge b-info">À EXIGER</span><div><b>Clause résolutoire + privilège du vendeur</b>Le seul défaut de paiement ne permet pas de récupérer le capital (art. 1978 C. civ.) : ces protections doivent figurer à l'acte notarié.</div></div>
+      <div class="alerte a-info"><span class="badge b-info">INFO FISCALE</span><div><b>Fiscalité de la rente (côté vendeur)</b>Vendeuse de 78 ans : 30 % de la rente est imposable (art. 158-6 CGI) — utile pour comprendre sa position de négociation.</div></div>
+    </div>
+
+    <!-- Hypothèses -->
+    <div class="carte">
+      <h2>7 · Hypothèses et limites de ce calcul</h2>
+      <div class="hypotheses">
+        Valeur du bien : estimation DVF 2021-2025, prix/m² médian du 44000 (appartements, 1 240 transactions) : 250 k€, fourchette 225–278 k€ — ce n'est pas une expertise du bien.
+        · Valeur occupée = valeur libre − droit d'usage et d'habitation économique (loyer de référence × facteur d'annuité).
+        · Survie : tables générationnelles INSEE T2 (scénario central), 10 000 simulations, taux d'actualisation 4 %.
+        · Position marché : 127 annonces observées (prix demandés, pas des transactions).
+        · <b>Cet outil est une aide à la décision : il ne remplace ni l'expertise du bien, ni le conseil notarial.</b>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>ViagerScope — maquette v1 du 06/07/2026 · Moteur : facteur d'annuité + Monte Carlo sur tables INSEE T2 · Spécification : SPEC_FONCTIONNELLE_MVP_20260706.html</footer>
+
+</body>
+</html>

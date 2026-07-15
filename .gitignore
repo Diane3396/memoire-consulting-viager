@@ -1,0 +1,30 @@
+# === Données brutes volumineuses (open data, non versionnées — voir README §Données) ===
+data/ValeursFoncieres-*.txt
+data/dvf_Demandes de valeurs foncières géolocalisées.csv
+data/DVF_PLUS_*.7z.*
+
+# === Environnements et caches Python ===
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+*.pyc
+
+# === Exclusions volontaires ===
+_archives_ne_pas_rendre/
+péda/
+mvp/site/
+redaction/
+outputs/
+mvp/AUDIT_EXAMINATEUR_MVP_20260712.docx
+mvp/_backup*/
+**/_backup_*/
+
+# === Fichiers temporaires ===
+~$*
+*.bak
+*.tmp
+Thumbs.db
+.DS_Store

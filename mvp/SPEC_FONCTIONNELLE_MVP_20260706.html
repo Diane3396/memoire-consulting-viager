@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Spécification fonctionnelle MVP — Viager</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:2em auto;padding:0 1em;color:#1a1a1a;line-height:1.5}
+h1{font-size:1.6em;border-bottom:3px solid #2E75B6;padding-bottom:.3em}
+h2{font-size:1.25em;color:#2E75B6;margin-top:1.8em;border-bottom:1px solid #ccc;padding-bottom:.2em}
+h3{font-size:1.05em;margin-top:1.4em}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em}
+th,td{border:1px solid #bbb;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#D5E8F0}
+tr:nth-child(even){background:#f6f9fb}
+code{background:#eef2f5;padding:1px 4px;border-radius:3px;font-size:.9em}
+blockquote{border-left:4px solid #2E75B6;margin-left:0;padding-left:1em;color:#333}
+</style></head>
+<body>
+<h1>Spécification fonctionnelle — Moteur de calcul du MVP « Fiabiliser un investissement viager »</h1>
+<p><strong>GUERINEAU Diane — Consulting Project EPITECH DIGI5 | v1.0 — 6 juillet 2026</strong></p>
+<p>Ce document spécifie l'intégralité des variables d'entrée, des données de référence, des calculs et des indices restitués par le MVP. Chaque formule est traçable vers le notebook qui l'a validée. Il fait foi pour le développement : tout écart d'implémentation doit être répercuté ici d'abord.</p>
+<hr />
+<h2>0. Décisions de conception (actées le 06/07/2026)</h2>
+<table>
+<thead><tr><th>#</th><th>Décision</th><th>Choix</th><th>Conséquence</th></tr></thead>
+<tbody>
+<tr><td>D1</td><td>Nombre de têtes</td><td><strong>1 ou 2 têtes dès la v1</strong></td><td>Survie jointe P(au moins un vivant), rente réversible</td></tr>
+<tr><td>D2</td><td>TRI</td><td><strong>Revalorisation paramétrable</strong> (0-3 %/an, défaut 0 %)</td><td>Le TRI affiché en principal reste le conservateur (0 %)</td></tr>
+<tr><td>D3</td><td>Restitution</td><td><strong>Score global /100 + 4 sous-indices</strong> ; alertes juridiques hors score</td><td>Jauge + décomposition ; les alertes ne se « moyennent » pas</td></tr>
+<tr><td>D4</td><td>Types de viager</td><td><strong>Occupé, libre ET à terme</strong></td><td>Trois régimes de calcul (cf. §3.4)</td></tr>
+</tbody>
+</table>
+<p>Principe directeur (hérité du récit central) : le cœur de calcul est <strong>actuariel et transparent</strong> (facteur d'annuité + Monte Carlo), sans ML dans le chemin critique ; la comparaison de marché se fait contre le <strong>barème actuariel reconstruit</strong> (jamais le CGI, qui surestime la rente de +12,5 % en médiane) ; chaque chiffre est affiché <strong>avec son incertitude</strong>.</p>
+<hr />
+<h2>1. Variables d'entrée (formulaire acheteur)</h2>
+<h3>1.1 Le bien</h3>
+<table>
+<thead><tr><th>Variable</th><th>Type</th><th>Oblig.</th><th>Validation</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><code>commune</code> / <code>code_postal</code></td><td>str (CP 5 chiffres)</td><td>Oui</td><td>CP existant dans le référentiel DVF ; sinon bascule en « VV manuelle obligatoire »</td><td>VV, loyer de référence, zone ABC</td></tr>
+<tr><td><code>type_bien</code></td><td>enum {maison, appartement}</td><td>Oui</td><td>—</td><td>Prix/m² spécifique</td></tr>
+<tr><td><code>surface_m2</code></td><td>float</td><td>Oui</td><td>9 – 500</td><td>VV</td></tr>
+<tr><td><code>nb_pieces</code></td><td>int</td><td>Non</td><td>1 – 15</td><td>Affichage, plausibilité surface</td></tr>
+<tr><td><code>etat_bien</code></td><td>enum {à rénover, travaux, correct, bon, neuf}</td><td>Non (défaut : correct)</td><td>—</td><td>Ajustement VV (§3.1), indice confiance</td></tr>
+<tr><td><code>dpe</code></td><td>enum {A…G, inconnu}</td><td>Non (défaut : inconnu)</td><td>—</td><td>Ajustement VV (§3.1), indice confiance</td></tr>
+<tr><td><code>vv_estimee_connue</code></td><td>float €</td><td>Non</td><td>30 000 – 5 000 000</td><td>Si fournie, <strong>remplace</strong> l'estimation DVF (avec mention « source : utilisateur »)</td></tr>
+<tr><td><code>travaux</code> <em>(ajout v1.1, 06/07/2026)</em></td><td>float € (curseur 0 – 80 000, pas 5 000)</td><td>Non (défaut 0)</td><td>≥ 0</td><td>Payés à t0 : intégrés au coût total, au TRI et au point de bascule — <strong>pas</strong> à la rente d'équilibre (qui compare les termes du contrat au marché)</td></tr>
+</tbody>
+</table>
+<h3>1.2 Le contrat proposé</h3>
+<table>
+<thead><tr><th>Variable</th><th>Type</th><th>Oblig.</th><th>Validation</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><code>type_viager</code></td><td>enum {occupé, libre, à terme}</td><td>Oui</td><td>—</td><td>Régime de calcul (§3.4)</td></tr>
+<tr><td><code>bouquet_eur</code></td><td>float €</td><td>Oui</td><td>≥ 0 et &lt; VV libre estimée</td><td>Coût, TRI, rente neutre</td></tr>
+<tr><td><code>rente_mensuelle_eur</code></td><td>float €</td><td>Oui</td><td>&gt; 0 (0 admis si « bouquet seul » explicite)</td><td>Coût, TRI, prime implicite</td></tr>
+<tr><td><code>indexation_rente</code></td><td>float %/an</td><td>Non (défaut 1,0 %)</td><td>0 – 3 %</td><td>Revalorisation annuelle de la rente dans les flux (clause d'indexation usuelle)</td></tr>
+<tr><td><code>duree_terme_annees</code></td><td>int</td><td>Oui si « à terme »</td><td>5 – 25</td><td>Annuité certaine</td></tr>
+<tr><td><code>taxe_fonciere_payeur</code></td><td>enum {vendeur, acheteur, inconnu}</td><td>Non (défaut inconnu)</td><td>—</td><td>Alerte A4 uniquement</td></tr>
+</tbody>
+</table>
+<h3>1.3 Le(s) vendeur(s) — crédirentier(s)</h3>
+<table>
+<thead><tr><th>Variable</th><th>Type</th><th>Oblig.</th><th>Validation</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><code>nb_tetes</code></td><td>enum {1, 2}</td><td>Oui</td><td>—</td><td>Survie simple ou jointe</td></tr>
+<tr><td><code>age_1</code></td><td>int</td><td>Oui</td><td>60 – 100 (bornes tables T2 : couverture 60-104)</td><td>qx tête 1</td></tr>
+<tr><td><code>sexe_1</code></td><td>enum {F, H}</td><td>Oui</td><td>—</td><td>qx tête 1</td></tr>
+<tr><td><code>age_2</code>, <code>sexe_2</code></td><td>idem</td><td>Oui si 2 têtes</td><td>idem</td><td>qx tête 2</td></tr>
+<tr><td><code>taux_reversion</code></td><td>enum {100 %, 60 %}</td><td>Non (défaut 100 %)</td><td>Si 2 têtes</td><td>Rente après 1er décès (100 % = rente inchangée, cas majoritaire en viager)</td></tr>
+</tbody>
+</table>
+<h3>1.4 Paramètres avancés (repliés par défaut, valeurs par défaut affichées)</h3>
+<table>
+<thead><tr><th>Paramètre</th><th>Défaut</th><th>Plage</th><th>Justification du défaut</th></tr></thead>
+<tbody>
+<tr><td><code>taux_actualisation</code></td><td>4 %</td><td>3 – 5 %</td><td>OAT 10 ans + prime d'illiquidité ; sensibilité validée (ratio 0,474-0,527)</td></tr>
+<tr><td><code>revalorisation_bien</code></td><td><strong>0 %</strong></td><td>0 – 3 %/an</td><td>Conservateur ; le TRI principal reste à 0 % (D2)</td></tr>
+<tr><td><code>scenario_mortalite</code></td><td>central</td><td>bas / central / haut</td><td>Tables T2</td></tr>
+<tr><td><code>n_simulations</code></td><td>10 000</td><td>fixe</td><td>Stabilité des quantiles vérifiée (nb05)</td></tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Données de référence embarquées</h2>
+<table>
+<thead><tr><th>Référentiel</th><th>Contenu</th><th>Source</th><th>Rafraîchissement</th></tr></thead>
+<tbody>
+<tr><td>Tables de survie</td><td>qx(sexe, génération, âge), scénarios central/bas/haut</td><td>INSEE T2 (parsing validé nb05/nb09 v2 : déduplication des 3 blocs, assertions qx(75) ∈ [0,5 % ; 5 %])</td><td>Annuel</td></tr>
+<tr><td>Prix immobiliers</td><td>prix/m² médian par CP × type + n_transactions + dispersion (P25/P75) + <strong>ventilation par année (2021-2025) → tendance annuelle du secteur</strong> (pente de régression sur les médianes annuelles, affichée « +X %/an sur 4 ans »). <strong>Millésime affiché dans l'UI</strong> (« Prix : DVF, millésime avril 2026 ») — DVF est publié semestriellement (avril/octobre), le « temps réel » n'existe pas pour cette donnée.</td><td>DVF 2021-2025 (nb01 enrichi). Rafraîchissement par <code>refresh_referentiel.py</code> à chaque publication DGFiP, via l'API Données foncières du Cerema (batch, jamais d'appel API dans le chemin de calcul : la démo ne dépend d'aucun service externe)</td><td>Semestriel (avril / octobre)</td></tr>
+<tr><td>Loyers de référence</td><td>loyer €/m² par commune si disponible ; <strong>fallback</strong> : rendement par bande de prix (6,0 % &lt; 2 000 €/m² ; 4,8 % &lt; 3 500 ; 3,8 % &lt; 5 500 ; 2,8 % au-delà)</td><td>Carte des loyers ANIL (à intégrer) ; fallback = convention nb09</td><td>Annuel</td></tr>
+<tr><td>Zonage ABC</td><td>tension_marche 1-5 par CP</td><td>data.gouv.fr</td><td>À l'arrêté</td></tr>
+<tr><td>Distribution marché</td><td>primes implicites et ratios des 127 annonces observées (pour le calcul des percentiles)</td><td>nb09 v2.1</td><td>À chaque enrichissement de la collecte</td></tr>
+<tr><td>Barème actuariel</td><td>fa(âge, sexe, taux) pré-calculé 60-100 ans × {F,H} × {3,4,5 %} ; le 2 têtes est calculé à la volée depuis les qx</td><td>nb08 (validé : fa(75,F) = 10,715)</td><td>Avec les tables</td></tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Calculs — formules et ordre d'exécution</h2>
+<h3>3.1 Valeur vénale libre (VV_libre) et fourchette</h3>
+<ol>
+<li>Si <code>vv_estimee_connue</code> fournie : VV_libre = valeur saisie ; fourchette = ±10 % ; source affichée « estimation utilisateur ».</li>
+<li>Sinon : VV_libre = surface × prix_m²(CP, type_bien) [prix spécifique au type si disponible, sinon médian] ; <strong>fourchette = [surface × P25 ; surface × P75] du CP</strong> (à défaut ±15 %). Le prix/m² retenu est <strong>pondéré vers les années récentes</strong> (poids linéaires croissants 2021→2025) plutôt qu'un médian 5 ans à plat ; la <strong>tendance annuelle du secteur</strong> (pente des médianes annuelles) est affichée à titre informatif dans le panneau hypothèses — elle n'extrapole PAS la VV au-delà du dernier millésime (pas de spéculation).</li>
+<li>Ajustements optionnels (convention <strong>paramétrable</strong>, à calibrer — valeurs par défaut à présenter comme telles) : état {à rénover −15 %, travaux −8 %, correct 0, bon +3 %, neuf +7 %} ; DPE {F-G −8 %, E −4 %, A-B +3 %} (ordre de grandeur des décotes constatées par le notariat ; <strong>à sourcer avant soutenance</strong>, sinon désactiver).</li>
+<li>Tout fallback (CP absent, prix type indisponible) est journalisé et pénalise l'indice de confiance (§4.4).</li>
+</ol>
+<h3>3.2 Survie — 1 ou 2 têtes</h3>
+<ul>
+<li>qx(âge, sexe, génération = année_courante − âge) depuis T2, scénario choisi.</li>
+<li>1 tête : p(t) = Π₍ₖ₌₀..t₋₁₎ (1 − qx(âge+k)).</li>
+<li>2 têtes (hypothèse d'<strong>indépendance des décès</strong>, limite documentée §7) : p_joint(t) = 1 − (1 − p₁(t)) × (1 − p₂(t)) — probabilité qu'<strong>au moins un</strong> vendeur soit vivant.</li>
+<li>Espérances affichées : espérance résiduelle de chaque tête + espérance du dernier survivant (2 têtes).</li>
+</ul>
+<h3>3.3 Facteurs d'annuité</h3>
+<ul>
+<li>Viagère 1 tête : fa = Σ₍t≥1₎ p(t) / (1+r)ᵗ.</li>
+<li>Viagère 2 têtes (réversion 100 %) : fa_joint = Σ p_joint(t) / (1+r)ᵗ. Réversion 60 % : fa_rev = Σ [p₁₂(t) + 0,6 × (p_joint(t) − p₁₂(t))] / (1+r)ᵗ où p₁₂(t) = p₁(t)·p₂(t) (les deux vivants).</li>
+<li>Certaine (à terme, n années) : a_n = Σ₍t=1..n₎ 1/(1+r)ᵗ.</li>
+<li>Contrôles : fa ∈ [2 ; 18] (1 tête) ; fa_joint &gt; max(fa₁, fa₂).</li>
+</ul>
+<h3>3.4 DUH économique et valeur de référence (VV_ref) par type</h3>
+<table>
+<thead><tr><th>Type</th><th>Durée de paiement de la rente</th><th>DUH</th><th>VV_ref (référence du « juste prix »)</th></tr></thead>
+<tbody>
+<tr><td><strong>Occupé</strong></td><td>Vie (dernier survivant si 2 têtes)</td><td>loyer_annuel_réf × fa(_joint)</td><td>VV_libre − DUH (plancher : 15 % VV_libre)</td></tr>
+<tr><td><strong>Libre</strong></td><td>Vie (idem)</td><td>0</td><td>VV_libre</td></tr>
+<tr><td><strong>À terme</strong></td><td>n années <strong>certaines</strong> (la rente continue aux héritiers du vendeur s'il décède avant n ; s'arrête à n même s'il vit)</td><td>loyer_annuel_réf × fa(_joint) si occupé pendant le DUH viager</td><td>VV_libre − DUH</td></tr>
+</tbody>
+</table>
+<p>loyer_annuel_réf = loyer €/m² × surface × 12 si disponible, sinon VV_libre × rendement_bande (fallback).</p>
+<h3>3.5 Rente actuariellement neutre et prime implicite</h3>
+<ul>
+<li>rente_neutre = max(0 ; VV_ref − bouquet) / FA, avec FA = fa(_joint) pour occupé/libre, a_n pour à terme.</li>
+<li><strong>prime_implicite = rente_annuelle_affichée / rente_neutre − 1</strong>.</li>
+<li>Position marché : percentile de la prime dans la distribution des 127 annonces observées (référence : barème <strong>actuariel</strong> ; la distribution CGI du nb09 est convertie en conséquence).</li>
+</ul>
+<h3>3.6 Monte Carlo (cœur risque)</h3>
+<p>10 000 trajectoires. Pour chaque trajectoire : tirage des décès année par année sur les qx (les deux têtes séparément si 2 têtes) ; durée de paiement T* selon le type (§3.4) ; coût actualisé = bouquet + Σ₍t=1..T*₎ rente_annuelle × (1+idx)ᵗ⁻¹ / (1+r)ᵗ. Sorties : <strong>coût P10 / P50 / P90</strong>, VaR 95 %, <strong>P(coût &gt; VV_ref)</strong> (probabilité de « payer plus que ce que vaut ce qu'on achète »), distribution des durées. Graine fixée par calcul (reproductibilité). Conventions héritées du pipeline : prime = VV_ref − coût ; prob_acheteur_gagne = P(coût &lt; VV_ref).</p>
+<h3>3.7 TRI (rendement)</h3>
+<p>Flux acheteur : t₀ : −bouquet ; t = 1..T : −rente_t (indexée) − (taxe foncière si acheteur, option v2) ; à T (extinction) : +VV_libre × (1+reval)ᵀ. Pour l'« à terme » occupé, T = décès (récupération de la jouissance), les rentes s'arrêtant à n. TRI résolu numériquement (bisection sur la VAN) pour <strong>T = durée P10, P50, P90</strong> → trois TRI. Affichage principal : TRI P50 à revalorisation 0 % ; le curseur de revalorisation (0-3 %) recalcule en direct avec mention explicite « hypothèse spéculative ».</p>
+<h3>3.8 Stress tests lisibles</h3>
+<p>Trois scénarios nommés, calculés en déterministe : « le vendeur vit son espérance de vie » ; « +5 ans » ; « jusqu'à 100 ans ». Pour chacun : coût total, TRI, écart vs P50. C'est la traduction grand public du P90/VaR.</p>
+<h3>3.9 Courbe de point de bascule (GRAPHIQUE CENTRAL du MVP — ajouté le 06/07/2026)</h3>
+<p>Réponse visuelle à la question « jusqu'à quand mon investissement est-il rentable, et à partir de quand ne l'est-il plus ? » :</p>
+<ul>
+<li><strong>Courbe</strong> : coût cumulé actualisé C(T) = bouquet + Σ₍t=1..T₎ rente_annuelle × (1+idx)ᵗ⁻¹ / (1+r)ᵗ, tracée pour T = 0 à 30 ans.</li>
+<li><strong>Seuils horizontaux</strong> : VV_occupée (référence principale pour un viager occupé) et VV_libre (référence secondaire, affichée en pointillés).</li>
+<li><strong>Point de bascule</strong> : T_bascule = plus petit T tel que C(T) &gt; VV_ref. Zones colorées « gagnante » (T &lt; T_bascule) / « perdante » (T &gt; T_bascule). Second point de bascule vs VV_libre affiché s'il existe sous 30 ans.</li>
+<li><strong>Probabilités superposées</strong> (le lien avec le Monte Carlo) : repère vertical à l'espérance de vie du vendeur, annotation <strong>P(vendeur en vie à T_bascule)</strong> — qui est mathématiquement égale à P(coût &gt; VV_ref) du §3.6 — et bandeau de probabilités d'atteinte (10/15/20/25 ans) calculées sur les tables T2 (survie jointe si 2 têtes).</li>
+<li><strong>Phrase de synthèse générée</strong> : « Cet investissement reste gagnant si le vendeur décède avant N ans. La probabilité qu'il vive au-delà est de X %. » — c'est la traduction en une phrase de l'indicateur de risque I2a.</li>
+<li>Cas particuliers : viager libre → un seul seuil (VV_libre) ; « à terme » → la courbe C(T) plafonne à T = n (rentes certaines) puis reste plate, la bascule ne peut avoir lieu qu'avant n ; bouquet seul (rente = 0) → courbe plate, pas de bascule.</li>
+</ul>
+<hr />
+<h2>4. Les quatre indices et le score global</h2>
+<p>Tous les indices sont sur 0-100 (100 = favorable à l'acheteur). Les paramètres de calibration (bornes, pentes) sont regroupés dans un fichier de configuration unique et documentés comme conventions.</p>
+<h3>4.1 I1 — Indice de prix (poids 35 %)</h3>
+<p>Position de l'annonce vs le juste prix actuariel. I1 = 100 − percentile_marché(prime_implicite) (percentile calculé sur la distribution des 127 annonces ; prime basse = annonce moins chère que le marché = indice haut). Bornes : prime ≤ P5 marché → 95 ; ≥ P95 → 5. Si la prime est extrême (&lt; P5), I1 est plafonné à 80 <strong>et l'alerte A2 se déclenche</strong> (« trop beau pour être vrai »).</p>
+<h3>4.2 I2 — Indice de risque de longévité (poids 30 %)</h3>
+<p>Deux composantes moyennées : (a) 100 × (1 − P(coût &gt; VV_ref)) — probabilité de ne pas surpayer ; (b) 100 × (1 − min(1 ; (P90/P50 − 1) / 0,60)) — étroitesse de la fourchette de coût (surcoût P90 de 0 % → 100 ; ≥ 60 % → 0 ; calibration : médiane marché ≈ +24 % → ≈ 60 pts). Un âge vendeur &lt; 65 ans applique un malus de 10 (durée potentielle très longue, aléa maximal).</p>
+<h3>4.3 I3 — Indice de rendement (poids 20 %)</h3>
+<p>TRI P50 (revalorisation 0 %) mappé sur la grille professionnelle par interpolation linéaire : &lt; 0 % → 0 ; 2 % → 25 ; 4 % → 50 ; 6 % → 75 ; ≥ 8 % → 100. Modulation liquidité : zone ABC (A bis/A : +5 ; C : −5) — un bien en zone tendue se revend mieux à l'extinction.</p>
+<h3>4.4 I4 — Indice de confiance des données (poids 15 %)</h3>
+<p>Départ à 100, pénalités cumulatives : CP hors référentiel DVF (fallback) −40 ; n_transactions du CP &lt; 50 −20 ; fourchette VV &gt; ±20 % −15 ; VV saisie par l'utilisateur (non vérifiable) −15 ; loyer de référence en fallback (rendement par bande) −10 ; DPE/état inconnus −5 chacun ; âge ≥ 95 (bord de table) −10. Plancher 0. <strong>I4 est aussi affiché comme mention qualitative sur chaque chiffre</strong> (« estimation robuste / indicative / fragile »).</p>
+<h3>4.5 Score global et lecture</h3>
+<p>Score = 0,35·I1 + 0,30·I2 + 0,20·I3 + 0,15·I4.</p>
+<table>
+<thead><tr><th>Score</th><th>Lecture affichée</th></tr></thead>
+<tbody>
+<tr><td>≥ 75</td><td>Conditions favorables — vérifier les points d'alerte puis négocier les détails</td></tr>
+<tr><td>50-74</td><td>Standard — points à négocier ou à vérifier identifiés ci-dessous</td></tr>
+<tr><td>&lt; 50</td><td>Défavorable en l'état — renégocier ou passer</td></tr>
+</tbody>
+</table>
+<p>Le score est <strong>toujours</strong> affiché avec sa décomposition (barres par indice) et la phrase : « Ce score compare l'annonce au marché observé et quantifie le risque ; il ne remplace ni l'expertise du bien ni le conseil notarial. »</p>
+<p><em>Note de traçabilité : ces pondérations remplacent celles du rapport technique v1 (TRI 30 / delta coût 25 / bouquet 20 / tension 15 / état 10) — le ratio bouquet et le delta coût sont désormais absorbés par I1/I2 (prime implicite et Monte Carlo), la tension par I3, l'état par la VV ajustée et I4.</em></p>
+<h3>4.6 Alertes (hors score — non pondérables)</h3>
+<table>
+<thead><tr><th>Code</th><th>Déclencheur</th><th>Message (pédagogique)</th><th>Fondement</th></tr></thead>
+<tbody>
+<tr><td>A1 — Aléa juridique</td><td>rente_annuelle + valeur annuelle du DUH &lt; loyer_annuel_réf</td><td>Prix potentiellement « dérisoire » : un contrat sans aléa réel encourt la <strong>nullité</strong></td><td>Jurisprudence absence d'aléa ; art. 1974/1975 rappelés</td></tr>
+<tr><td>A2 — Trop beau</td><td>prime_implicite &lt; P5 du marché</td><td>Rente très inférieure au marché : vérifier la valeur du bien, son état, la situation juridique (succession, indivision)</td><td>Statistique marché</td></tr>
+<tr><td>A3 — Protections contractuelles</td><td>systématique (information)</td><td>Exiger clause résolutoire expresse + privilège du vendeur inscrits à l'acte : le seul défaut de paiement ne permet pas de récupérer le capital</td><td>Art. 1978 C. civ. (vérifié Légifrance 06/07/2026)</td></tr>
+<tr><td>A4 — Charges</td><td><code>taxe_fonciere_payeur</code> = inconnu</td><td>Clarifier la répartition taxe foncière / gros travaux (art. 605-606 à préciser à l'acte)</td><td>Pratique notariale</td></tr>
+<tr><td>A5 — Fiscalité</td><td>systématique (information)</td><td>Fraction imposable de la rente pour le vendeur : 70 % avant 50 ans, 50 % (50-59), 40 % (60-69), 30 % (70 et +) — âge à l'entrée en jouissance</td><td>Art. 158-6 CGI</td></tr>
+<tr><td>A6 — Qualité données</td><td>tout fallback ou pénalité I4 majeure</td><td>Liste explicite des approximations utilisées pour CE calcul</td><td>Journal des fallbacks</td></tr>
+<tr><td>A7 — Deux têtes</td><td>nb_tetes = 2 et taux_reversion = 100 %</td><td>Le coût est calculé jusqu'au <strong>dernier</strong> décès : l'espérance jointe dépasse celle de chaque tête</td><td>§3.2</td></tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Restitution (ordre d'écran)</h2>
+<ol>
+<li><strong>Score /100</strong> (jauge) + les trois chiffres clés : coût total P50, TRI P50, prime implicite (avec percentile marché).</li>
+<li><strong>Courbe de point de bascule (§3.9)</strong> — le graphique central : zones gagnante/perdante, bascule, P(vendeur en vie à la bascule), phrase de synthèse.</li>
+<li>Fourchette de coût P10/P50/P90 + VaR 95 % (barres horizontales, ligne VV_ref).</li>
+<li>Stress tests (« espérance / +5 ans / 100 ans »).</li>
+<li>Décomposition du score (4 barres) + détail au clic.</li>
+<li>Alertes (badges rouges/oranges/bleus-information).</li>
+<li>Panneau « Hypothèses et limites » (obligatoire, toujours visible) : taux, tables, source VV et fourchette, fallbacks, limites §7.</li>
+</ol>
+<h2>6. Validation et cas limites</h2>
+<p>Âges hors [60 ; 100] → refus avec message (bornes des tables) ; bouquet ≥ VV_libre → erreur de saisie probable ; rente = 0 et bouquet seul → calcul en « vente à décote simple », prime implicite non applicable ; CP inconnu → VV manuelle obligatoire + I4 pénalisé ; incohérence surface/pièces → avertissement non bloquant ; 2 têtes d'âges très différents (&gt; 25 ans d'écart) → avertissement de vraisemblance. Tests unitaires de recette : fa(75, F, 4 %) = 10,715 ; fa(65, F) = 14,648 ; fa(80, H) = 7,293 (valeurs du barème nb08) ; réplication d'une annonce du dataset et comparaison au MC du pipeline (tolérance 2 %).</p>
+<h2>7. Limites affichées dans l'application (transparence)</h2>
+<p>La VV de référence est un prix/m² médian par code postal (pas une expertise du bien) ; les annonces de calibration sont des prix demandés, pas des transactions ; l'indépendance des décès entre deux têtes est une approximation (la dépendance réelle des couples sous-estime légèrement le risque de courte durée jointe) ; les tables de mortalité sont nationales (le correcteur départemental, testé, est de second ordre) ; le score est une aide à la décision, pas un conseil en investissement ni un avis juridique.</p>
+<h2>8. Évolutions v2 identifiées (hors périmètre v1)</h2>
+<p>VV hédonique avec intervalle (régression DVF au niveau bien) ; loyers ANIL/OLL systématiques (suppression du fallback par bande) ; <strong>appel à la volée de l'API Données foncières du Cerema en fallback</strong> lorsque le CP est absent du référentiel embarqué (jamais dans le chemin nominal : résilience de la démo) ; prise en compte de la taxe foncière dans les flux TRI ; dépendance des survies 2 têtes ; export PDF du rapport d'analyse ; comparateur multi-annonces.</p>
+<hr />
+<p><em>Spécification v1.0 — toute modification passe par ce document. Formules validées par les notebooks 05, 08, 09 (pipeline consolidé du 06/07/2026) ; récit et chiffres de calibration : RECIT_CENTRAL_MEMOIRE_20260706.</em></p>
+</body>
+</html>

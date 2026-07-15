@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<!-- saved from url=(0033)https://kairos-viager.vercel.app/ -->
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairos Viager : ce projet de viager est-il un bon investissement ?</title>
+<link rel="icon" type="image/svg+xml" href="https://kairos-viager.vercel.app/kairos-viager.svg">
+<meta name="description" content="Ce projet de viager est-il un bon investissement ? Coût réel, seuil de rentabilité et points à vérifier, sur ventes réelles et tables INSEE, calculé dans votre navigateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./Kairos Viager _ ce projet de viager est-il un bon investissement __files/css2" rel="stylesheet">
+<script src="./Kairos Viager _ ce projet de viager est-il un bon investissement __files/pyodide.js.téléchargement" defer=""></script>
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   ViagerScope — charte « Refonte ViagerScope » variante 2a
+   Une seule famille : Instrument Sans · violet #5646C6 · rayons 12/8/6
+   Interdits : pastels par section, pills, dégradés, emojis, autres violets
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --violet:#5646C6; --halo:#EEECF9;
+  --encre:#1E1B33; --texte2:#5B5870; --texte3:#8B88A0; --label:#3A3752;
+  --fond:#F7F6F4; --surface:#FFFFFF;
+  --bordure:#E8E6EF; --champ:#DDDAEB;
+  --fav:#1F8A5B; --fav-fond:#EAF4EF;
+  --att:#B07C1A; --att-fond:#F7EEDA; --att-texte:#8F6510;
+  --def:#C4525E; --def-fond:#F9EAEC;
+  --r-carte:12px; --r-champ:8px; --r-btn:10px; --r-badge:6px;
+  --ombre-carte:0 1px 3px rgba(30,27,51,.05);
+  --ombre-cta:0 8px 20px rgba(86,70,198,.25);
+  --transition:.2s cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:var(--encre);font-size:15px;line-height:1.6;background:var(--fond)}
+h1,h2,h3{font-family:inherit}
+::selection{background:var(--halo);color:var(--violet)}
+:focus-visible{outline:2.5px solid var(--violet);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+
+/* ── header ── */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:14px 40px;
+  background:var(--surface);border-bottom:1px solid var(--bordure)}
+.logo{font-weight:700;font-size:17px;letter-spacing:-.2px;display:inline-flex;align-items:center;gap:9px;color:var(--encre)}
+.logo .lmark{width:24px;height:24px;border-radius:6px;background:var(--violet);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.logo-bloc{display:flex;flex-direction:column;gap:1px}
+.logo{cursor:pointer}
+.slogan{font-size:11.5px;font-weight:500;font-style:italic;color:var(--texte3);letter-spacing:.1px;padding-left:31px;line-height:1.3}
+nav{display:flex;gap:26px;font-size:13.5px;font-weight:500;color:var(--texte2);margin-left:auto}
+nav span{cursor:default}
+.btn-header{background:var(--violet);color:#fff;font-size:13.5px;font-weight:600;padding:9px 18px;border-radius:var(--r-champ);
+  border:none;cursor:pointer;font-family:inherit;transition:background var(--transition)}
+.btn-header:hover{background:#4938B0}
+
+/* ── hero ── */
+#hero{padding:64px 40px 48px;max-width:720px;margin:0 auto;text-align:center}
+#hero .badge-hero{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--violet);
+  background:var(--halo);border-radius:var(--r-badge);padding:6px 12px;margin-bottom:22px}
+#hero h1{font-weight:700;font-size:42px;line-height:1.12;letter-spacing:-1.3px;margin:0 0 16px}
+#hero p{font-size:16px;line-height:1.65;color:var(--texte2);max-width:480px;margin:0 auto 30px}
+#hero .cta-ligne{display:flex;flex-direction:column;align-items:center;gap:10px}
+.btn-hero{background:var(--violet);color:#fff;font-size:15px;font-weight:600;padding:14px 28px;border-radius:var(--r-btn);
+  border:none;cursor:pointer;font-family:inherit;box-shadow:var(--ombre-cta);transition:background var(--transition),transform var(--transition)}
+.btn-hero:hover{background:#4938B0;transform:translateY(-1px)}
+#hero .duree{font-size:13px;color:var(--texte3)}
+
+/* parcours en 3 étapes */
+#comment{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;max-width:960px;margin:0 auto;padding:8px 40px 56px}
+.etape{position:relative;display:flex;gap:14px;align-items:flex-start;background:var(--surface);
+  border:1px solid var(--bordure);border-radius:var(--r-carte);padding:20px 22px;box-shadow:var(--ombre-carte);
+  transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
+.etape:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(30,27,51,.10);border-color:#C7C2E2}
+.etape:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:22px;height:2px;
+  background:linear-gradient(90deg,var(--champ),var(--halo))}
+.et-num{width:34px;height:34px;flex:none;border-radius:50%;background:var(--halo);color:var(--violet);
+  font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;border:1.5px solid #D9D4F0}
+.etape .ti{font-weight:700;font-size:14px;margin-bottom:3px;letter-spacing:-.2px}
+.etape .tx{font-size:12.5px;color:var(--texte2);line-height:1.55}
+body.mode-analyse #hero,body.mode-analyse #comment{display:none}
+
+/* ── mise en page ── */
+/* Accueil : le formulaire suit la largeur des trois cartes du parcours (960px,
+   retour utilisateur) ; ses sections passent en deux colonnes (voir plus bas). */
+.page{max-width:960px;margin:0 auto 48px;padding:44px 40px 0;display:block}
+#resultats{display:none}
+/* Deux colonnes UNIQUEMENT à l'accueil (en mode analyse, le formulaire vit dans
+   la colonne sticky de 380px) : « Le bien » occupe la colonne gauche, l'annonce
+   et les vendeurs s'empilent à droite, les réglages s'étalent en bas. */
+@media(min-width:761px){
+  body:not(.mode-analyse) .carte.form{display:grid;grid-template-columns:1fr 1fr;column-gap:38px;align-items:start}
+  body:not(.mode-analyse) .carte.form>h2,
+  body:not(.mode-analyse) .carte.form>.sous-titre{grid-column:1/-1}
+  body:not(.mode-analyse) .carte.form>.section-form:nth-of-type(1){grid-row:span 2}
+  body:not(.mode-analyse) .carte.form>.section-form:nth-of-type(2){border-top:none;margin-top:0;padding-top:0}
+  body:not(.mode-analyse) .carte.form>.section-form:nth-of-type(4){grid-column:1/-1}
+}
+@media(max-width:760px){
+  .page{padding-left:20px;padding-right:20px}
+}
+/* pleine largeur en mode analyse : plus de marges mortes autour du volet.
+   minmax(0,1fr) est indispensable : avec « 1fr » seul, la colonne ne peut pas
+   rétrécir sous la largeur intrinsèque de la piste du carrousel (règle
+   min-content des grilles) et TOUTE la page déborde horizontalement. */
+body.mode-analyse .page{max-width:none;display:grid;grid-template-columns:380px minmax(0,1fr);gap:24px;align-items:start;margin-top:0;padding:24px 28px 0}
+body.mode-analyse #resultats{display:flex;flex-direction:column;gap:22px;min-width:0;scroll-margin-top:78px}
+body.mode-analyse #bloc-formulaire{position:sticky;top:78px;max-height:calc(100vh - 98px);overflow-y:auto;scrollbar-width:thin}
+
+/* ── cartes ── */
+.carte{background:var(--surface);border:1px solid var(--bordure);border-radius:var(--r-carte);padding:28px 30px;box-shadow:var(--ombre-carte);
+  transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
+/* mise en avant au survol — uniquement les cartes de résultats */
+#resultats .carte:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(30,27,51,.10);border-color:#C7C2E2}
+h2{font-size:20px;margin:0 0 4px;font-weight:700;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}
+.num{display:none}
+.sous-titre{font-size:13px;color:var(--texte2);margin:2px 0 20px}
+h3{font-size:12px;margin:0 0 12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--violet)}
+
+/* ── formulaire en un seul volet, sections séparées par filets ── */
+.section-form{border-top:1px solid var(--bordure);margin-top:22px;padding-top:18px}
+.section-form:first-of-type{border-top:none;margin-top:0;padding-top:0}
+
+/* ── formulaire ── */
+.form label{display:block;font-size:12.5px;color:var(--label);margin:13px 0 6px;font-weight:600}
+.form input,.form select{width:100%;padding:11px 13px;border:1.5px solid var(--champ);border-radius:var(--r-champ);
+  font-size:14.5px;background:var(--surface);font-family:inherit;color:var(--encre);transition:border-color var(--transition),box-shadow var(--transition)}
+.form input::placeholder{color:var(--texte3)}
+.form input:hover,.form select:hover{border-color:#C7C2E2}
+.form input:focus,.form select:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px var(--halo)}
+.form select{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235B5870' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{width:100%;margin-top:20px;background:var(--violet);color:#fff;border:none;border-radius:var(--r-btn);padding:14px;
+  font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;box-shadow:var(--ombre-cta);
+  transition:background var(--transition),transform var(--transition)}
+.btn:hover:not(:disabled){background:#4938B0;transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:wait}
+/* bouton secondaire : repartir sur une annonce vierge (visible en mode analyse) */
+.btn-secondaire{display:none;background:var(--surface);color:var(--violet);border:1.5px solid var(--champ);
+  box-shadow:none;margin-top:10px}
+.btn-secondaire:hover:not(:disabled){background:var(--halo);border-color:#C7C2E2;transform:translateY(-1px)}
+body.mode-analyse .btn-secondaire{display:block}
+details{margin-top:4px;font-size:12.5px;color:var(--texte2)}
+details summary{cursor:pointer;font-weight:600;padding:6px 0;list-style:none;display:flex;align-items:center;gap:6px}
+details summary::before{content:"▸";transition:transform var(--transition);font-size:10px;color:var(--violet)}
+details[open] summary::before{transform:rotate(90deg)}
+#erreurs{display:none;background:var(--def-fond);color:var(--def);border-radius:var(--r-champ);padding:12px 14px;font-size:12.5px;margin-top:14px;line-height:1.7}
+.obl{color:var(--def);font-weight:700}
+.recap-note{font-size:13px;color:var(--texte2);line-height:1.65;background:var(--fond);border-radius:var(--r-champ);padding:12px 14px;margin-top:4px}
+
+/* curseur travaux */
+input[type=range]{-webkit-appearance:none;appearance:none;height:5px;border-radius:3px;background:var(--champ);padding:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--violet);border:3px solid #fff;box-shadow:0 1px 4px rgba(30,27,51,.25);cursor:grab}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--violet);border:3px solid #fff;box-shadow:0 1px 4px rgba(30,27,51,.25);cursor:grab}
+.curseur-ligne{display:flex;align-items:center;gap:12px}
+.curseur-ligne output{font-weight:700;color:var(--violet);min-width:78px;text-align:right;font-size:13.5px;font-variant-numeric:tabular-nums}
+
+/* ── verdict ── */
+.carte.verdict{padding:0;overflow:hidden}
+.bandeau-verdict{padding:12px 30px;font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;
+  color:var(--violet);background:var(--halo);border-bottom:1px solid var(--bordure)}
+.entete-score{display:flex;align-items:center;gap:28px;padding:26px 30px;border-bottom:1px solid var(--bordure)}
+.entete-score>div:first-child{flex:none}
+.chip{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:6px 13px;border-radius:var(--r-badge);letter-spacing:.3px;text-transform:uppercase}
+.chip-att{background:var(--att-fond);color:var(--att-texte)}
+.chip-fav{background:var(--fav-fond);color:var(--fav)}
+.chip-def{background:var(--def-fond);color:var(--def)}
+.phrase-verdict{font-size:14px;margin-top:10px;line-height:1.65;color:var(--label)}
+.phrase-verdict b{color:var(--encre)}
+/* verdict en liste hiérarchisée : prix / risque / rendement */
+.verdict-liste{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.verdict-liste li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.6;color:var(--label)}
+.verdict-liste li b{color:var(--encre)}
+.vl-tag{flex:none;margin-top:2px;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+  color:var(--violet);background:var(--halo);border-radius:var(--r-badge);padding:3px 9px;min-width:78px;text-align:center}
+.vl-note{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--label);background:var(--fond);
+  border:1px solid var(--bordure);border-radius:var(--r-champ);padding:10px 13px}
+.glossaire{font-size:11.5px;color:var(--texte3);margin-top:10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr}
+.kpi{padding:18px 24px;border-right:1px solid var(--bordure)}
+.kpi:last-child{border-right:none}
+.kpi .lib{font-size:11.5px;font-weight:600;color:var(--texte3);display:flex;align-items:center}
+.kpi .val{font-size:22px;font-weight:700;margin-top:4px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kpi .val.bon{color:var(--fav)}
+.kpi .val.moyen{color:var(--att)}
+.kpi .val.mauvais{color:var(--def)}
+.kpi .sous{font-size:11px;color:var(--texte3);margin-top:2px;line-height:1.5}
+
+/* ── comparatif ── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;position:relative}
+.compare::after{content:"VS";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:32px;height:32px;border-radius:var(--r-badge);background:var(--surface);border:1px solid var(--bordure);
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--texte3);
+  box-shadow:var(--ombre-carte);z-index:2}
+.methode{border:1px solid var(--bordure);border-radius:var(--r-carte);padding:20px 22px;background:var(--surface);
+  transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition)}
+.methode:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(30,27,51,.12);border-color:#C7C2E2;position:relative;z-index:3}
+.methode.data{border:1.5px solid var(--violet);background:#FCFBFE}
+.methode.data:hover{border-color:#4938B0;box-shadow:0 12px 28px rgba(86,70,198,.18)}
+.methode .titre-m{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--encre)}
+.methode .titre-m .tag{font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:var(--r-badge);letter-spacing:.5px}
+.mention-m{font-size:12px;font-weight:600;font-style:italic;color:var(--violet);margin-top:5px}
+.mention-m.mention-pro{color:var(--texte3)}
+.methode .tag-pro{background:var(--fond);color:var(--texte2);border:1px solid var(--bordure)}
+.methode .tag-data{background:var(--violet);color:#fff}
+.methode .ligne-m{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px dashed var(--bordure);padding:9px 0;font-size:12.5px;color:var(--texte2)}
+.methode .ligne-m:first-of-type{border-top:none;margin-top:12px}
+.methode .ligne-m b{font-size:13.5px;color:var(--encre);text-align:right;font-variant-numeric:tabular-nums}
+.m-norm{font-weight:400}
+.lecture-compare{background:var(--fond);border:1px solid var(--bordure);border-radius:var(--r-champ);padding:14px 18px;font-size:13px;margin-top:16px;line-height:1.7;color:var(--label)}
+.lecture-compare b{color:var(--encre)}
+
+/* ── conseil de négociation ── */
+.nego-bloc{margin-top:14px;border-radius:var(--r-carte);padding:20px 22px;background:var(--halo)}
+.nego-titre{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--violet);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.nego-intro{font-size:12.5px;color:var(--label);margin-bottom:14px;line-height:1.6}
+.nego-opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nego-opts:has(> :only-child){grid-template-columns:1fr}
+.nego-opt-neutre{opacity:.72}
+.nego-opt{background:var(--surface);border:1px solid var(--bordure);border-radius:var(--r-champ);padding:16px 18px}
+.nego-opt .lev{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--texte3)}
+.nego-opt .pctc{font-size:26px;font-weight:700;color:var(--violet);letter-spacing:-.5px;margin:4px 0;font-variant-numeric:tabular-nums}
+.nego-opt .cible{font-size:12.5px;color:var(--texte2);line-height:1.55}
+.nego-opt .cible b{color:var(--encre)}
+.nego-note{font-size:11.5px;color:var(--texte2);margin-top:12px;line-height:1.6}
+
+/* ── barres, alertes, tableaux ── */
+.ligne-barre{display:grid;grid-template-columns:150px 1fr 138px;gap:12px;align-items:center;margin:13px 0;font-size:13px}
+.piste{background:var(--fond);border:1px solid var(--bordure);border-radius:4px;height:10px;overflow:hidden}
+.rempli{height:10px;border-radius:3px;animation:croitre .9s cubic-bezier(.25,.8,.35,1) both}
+@keyframes croitre{from{width:0}}
+.poids{color:var(--texte3);font-size:11px}
+.pastille{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.alerte{display:flex;gap:13px;padding:14px 16px;border-radius:var(--r-champ);margin:10px 0;font-size:13px;align-items:flex-start;line-height:1.6}
+.alerte b{display:block;font-size:13.5px;margin-bottom:2px}
+.a-clarifier{background:var(--att-fond)}
+.a-exiger{background:var(--halo)}
+.badge{font-size:10px;font-weight:700;padding:4px 10px;border-radius:var(--r-badge);white-space:nowrap;margin-top:2px;letter-spacing:.4px}
+.b-att{background:var(--att);color:#fff}
+.b-acc{background:var(--violet);color:#fff}
+table.stress{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;border:1px solid var(--bordure);border-radius:var(--r-champ);overflow:hidden}
+table.stress th,table.stress td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--bordure)}
+table.stress tr:last-child td{border-bottom:none}
+table.stress th{background:var(--fond);font-weight:700;color:var(--texte2);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+table.stress td{font-variant-numeric:tabular-nums}
+.hypotheses{font-size:12px;color:var(--texte2);line-height:1.8}
+/* hypothèses en vraie liste : une ligne par hypothèse, séparées par un filet
+   (retour utilisateur : le paragraphe unique à points médians était illisible) */
+.hypotheses .hyp-item{padding:8px 0;border-top:1px dashed var(--bordure)}
+.hypotheses .hyp-item:first-child{border-top:none;padding-top:0}
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.synthese{background:var(--fond);border:1px solid var(--bordure);border-radius:var(--r-champ);padding:14px 18px;font-size:13.5px;margin-top:14px;line-height:1.7;color:var(--label)}
+.synthese b{color:var(--encre)}
+/* conteneur à défilement horizontal (graphique sur mobile) */
+.defile-x{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.graph-loupe{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.94);border:1px solid var(--bordure);color:var(--violet);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;box-shadow:var(--ombre-carte)}
+.graph-loupe:active{background:var(--halo)}
+.defile-note{display:none;font-size:11px;color:var(--texte3);text-align:center;margin-top:4px}
+footer{max-width:1280px;margin:8px auto 48px;padding:0 20px;font-size:11px;color:var(--texte3);line-height:1.7}
+
+/* ── apparition des résultats ── */
+#resultats.reveal>#carrousel{animation:surgir .5s cubic-bezier(.25,.8,.35,1) both;animation-delay:.04s}
+#resultats.reveal>.carte{animation:surgir .5s cubic-bezier(.25,.8,.35,1) both}
+#resultats.reveal>.carte:nth-of-type(2){animation-delay:.18s}
+#resultats.reveal>.carte:nth-of-type(3){animation-delay:.30s}
+@keyframes surgir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ── carrousel des 5 indicateurs — style « coverflow » ──────────────
+   Toutes les cartes sont posées sur une piste horizontale ; la carte
+   active est centrée, ses voisines dépassent de chaque côté (en retrait,
+   estompées, cliquables) pour montrer qu'il y a une suite. La navigation
+   translate la piste (transform, composité GPU) : glissement fluide. */
+#carrousel{display:flex;flex-direction:column;gap:14px;min-width:0}
+.carr-nav{display:flex;gap:8px;flex-wrap:wrap}
+.carr-tab{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--texte2);background:var(--surface);
+  border:1px solid var(--bordure);border-radius:var(--r-champ);padding:8px 14px;cursor:pointer;
+  transition:background var(--transition),color var(--transition),border-color var(--transition),transform var(--transition)}
+.carr-tab:hover{border-color:#C7C2E2;color:var(--encre);transform:translateY(-1px)}
+.carr-tab.actif{background:var(--violet);border-color:var(--violet);color:#fff}
+/* Pile « deck » : toutes les cartes sont empilées au centre de la scène ;
+   la carte active (78 %) est au premier plan, les voisines glissent DERRIÈRE
+   elle (z-index décroissant, échelle réduite, voile opaque de plus en plus
+   dense) et dépassent de ~6 % de chaque côté — deux niveaux visibles par
+   côté, comme un carrousel de type Netflix. Transitions transform/opacité
+   uniquement : glissement fluide, composité GPU. */
+.carr-scene{overflow:hidden;position:relative;padding:6px 0;
+  transition:height .55s cubic-bezier(.25,.8,.35,1)}
+.carr-slide{position:absolute;top:6px;left:50%;width:78%;opacity:1;z-index:0;
+  transform:translateX(-50%) scale(.8);transform-origin:center top;will-change:transform;
+  transition:transform .55s cubic-bezier(.25,.8,.35,1),opacity .55s cubic-bezier(.25,.8,.35,1)}
+/* voile opaque (couleur du fond de page) : « estompe » les cartes arrière
+   sans transparence réelle — sinon les cartes se liraient à travers */
+.carr-slide::after{content:"";position:absolute;inset:0;border-radius:var(--r-carte);
+  background:var(--fond);opacity:0;pointer-events:none;
+  transition:opacity .55s cubic-bezier(.25,.8,.35,1)}
+.carr-slide.pos-actif{z-index:3;transform:translateX(-50%) scale(1)}
+.carr-slide.pos-prec{z-index:2;transform:translateX(-63%) scale(.9);cursor:pointer}
+.carr-slide.pos-suiv{z-index:2;transform:translateX(-37%) scale(.9);cursor:pointer}
+.carr-slide.pos-prec::after,.carr-slide.pos-suiv::after{opacity:.62}
+.carr-slide.pos-prec:hover::after,.carr-slide.pos-suiv:hover::after{opacity:.42}
+.carr-slide.pos-prec2{z-index:1;transform:translateX(-73%) scale(.82);cursor:pointer}
+.carr-slide.pos-suiv2{z-index:1;transform:translateX(-27%) scale(.82);cursor:pointer}
+.carr-slide.pos-prec2::after,.carr-slide.pos-suiv2::after{opacity:.82}
+.carr-slide.pos-prec2:hover::after,.carr-slide.pos-suiv2:hover::after{opacity:.65}
+.carr-slide.pos-cache-g{z-index:0;opacity:0;transform:translateX(-73%) scale(.8)}
+.carr-slide.pos-cache-d{z-index:0;opacity:0;transform:translateX(-27%) scale(.8)}
+#carrousel.sans-anim .carr-scene,#carrousel.sans-anim .carr-slide,#carrousel.sans-anim .carr-slide::after{transition:none !important}
+/* flèches latérales : posées sur les bords de la carte active, à hauteur
+   FIXE depuis le haut de la scène (et non 50 % : la position ne bouge plus
+   quand la hauteur de la carte change d'un indicateur à l'autre) */
+.carr-lat{position:absolute;top:280px;z-index:6;width:46px;height:46px;border-radius:50%;
+  background:var(--surface);border:1.5px solid var(--champ);color:var(--violet);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;font-family:inherit;
+  box-shadow:0 6px 22px rgba(30,27,51,.22);
+  transition:background var(--transition),color var(--transition),border-color var(--transition),transform var(--transition),opacity var(--transition)}
+.carr-lat svg{display:block}
+.carr-lat:hover:not(:disabled){background:var(--violet);border-color:var(--violet);color:#fff;transform:scale(1.1)}
+.carr-lat-g{left:calc(11% - 23px)}
+.carr-lat-d{right:calc(11% - 23px)}
+.carr-lat:disabled{opacity:0;pointer-events:none}
+.carr-pied{display:flex;align-items:center;justify-content:center;gap:16px}
+.carr-fleche{width:38px;height:38px;border-radius:50%;border:1px solid var(--bordure);background:var(--surface);
+  color:var(--violet);font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:var(--ombre-carte);
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background var(--transition),transform var(--transition),border-color var(--transition)}
+.carr-fleche:hover:not(:disabled){background:var(--halo);border-color:#C7C2E2;transform:translateY(-1px)}
+.carr-fleche:disabled{opacity:.35;cursor:default}
+.carr-compte{font-size:12.5px;font-weight:700;color:var(--texte2);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+
+/* ── tooltips pédagogiques ── */
+.aide{display:inline-flex;width:16px;height:16px;border-radius:50%;background:var(--halo);color:var(--violet);
+  font-size:10.5px;font-weight:700;align-items:center;justify-content:center;cursor:help;vertical-align:middle;
+  margin-left:6px;flex:none;user-select:none;border:none;font-family:inherit;padding:0;line-height:1;
+  transition:background var(--transition),color var(--transition)}
+.aide::before{content:"?"}
+.aide:hover,.aide:focus-visible{background:var(--violet);color:#fff;outline:none}
+#tipbox{position:fixed;z-index:99;max-width:330px;background:var(--encre);color:#fff;border-radius:var(--r-champ);
+  padding:12px 15px;font-size:12.5px;line-height:1.6;box-shadow:0 12px 34px rgba(30,27,51,.35);
+  display:none;pointer-events:none;animation:tip .16s cubic-bezier(.25,.8,.35,1) both}
+#tipbox b{color:#C9C3EE}
+/* mini-jauge TRI dans le tooltip : zones défavorable / correcte / intéressante */
+#tipbox .tip-jauge{margin-top:10px}
+#tipbox .tip-piste{position:relative;display:flex;height:8px;border-radius:4px;overflow:visible}
+#tipbox .tip-seg{height:8px}
+#tipbox .tip-seg:first-child{border-radius:4px 0 0 4px}
+#tipbox .tip-seg:last-child{border-radius:0 4px 4px 0}
+#tipbox .tip-curseur{position:absolute;top:-3px;width:14px;height:14px;border-radius:50%;background:#fff;
+  border:3px solid var(--encre);box-shadow:0 0 0 2px rgba(255,255,255,.6);transform:translateX(-50%)}
+#tipbox .tip-echelle{position:relative;height:13px;font-size:10px;color:#C9C3EE;margin-top:5px}
+#tipbox .tip-legende{font-size:10.5px;color:#DDDAEB;margin-top:3px}
+@keyframes tip{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ── chargement : apparition du logo en tourbillon ──────────────────
+   Le logo ne « tourne » pas en boucle : il SE MATÉRIALISE dans un
+   vortex (échelle 0 → 1, légère torsion qui se résout, flou qui se
+   dissipe), pendant que deux traînées circulaires spiralent autour de
+   lui puis s'estompent. Ensuite, respiration discrète + halo tournant
+   très lent pour signaler que le chargement continue. */
+#chargement{position:fixed;inset:0;background:rgba(255,255,255,.98);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s ease}
+#kairos-loader{width:190px;height:190px;overflow:visible}
+/* transform + opacity uniquement (composités GPU) : pas de filter/blur,
+   trop coûteux pendant que pyodide.js se charge — c'était la cause du à-coup */
+.logo-vortex{transform-box:fill-box;transform-origin:50% 50%;will-change:transform,opacity;
+  animation:vortex-in 1.5s cubic-bezier(.22,.9,.3,1) both,respire 3.2s ease-in-out 1.5s infinite}
+@keyframes vortex-in{
+  0%{transform:rotate(-260deg) scale(0);opacity:0}
+  45%{opacity:1}
+  100%{transform:rotate(0) scale(1);opacity:1}
+}
+@keyframes respire{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.trainee{transform-box:fill-box;transform-origin:50% 50%;fill:none;stroke:var(--violet);stroke-linecap:round;will-change:transform,opacity}
+.trainee.t1{animation:trainee-in 1.5s cubic-bezier(.22,.9,.3,1) both}
+.trainee.t2{animation:trainee-in 1.5s cubic-bezier(.25,.85,.35,1) .12s both}
+@keyframes trainee-in{
+  0%{transform:rotate(200deg) scale(1.7);opacity:0}
+  25%{opacity:.55}
+  100%{transform:rotate(-40deg) scale(.55);opacity:0}
+}
+.halo-attente{transform-box:fill-box;transform-origin:50% 50%;fill:none;stroke:#D9D4F0;stroke-dasharray:3 14;stroke-linecap:round;
+  opacity:0;animation:halo-app .6s ease 1.5s both,halo-tourne 14s linear 1.5s infinite}
+@keyframes halo-app{from{opacity:0}to{opacity:.9}}
+@keyframes halo-tourne{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+  .logo-vortex,.trainee,.halo-attente{animation:none !important}
+  .logo-vortex{opacity:1}
+  .trainee{opacity:0}
+  .halo-attente{opacity:.9}
+}
+#chargement-texte{font-size:14.5px;color:var(--violet);font-weight:700}
+#chargement .note{font-size:12px;color:var(--texte2);max-width:340px;text-align:center;line-height:1.6}
+/* Loader « prêt à l'emploi » : logo fixe au centre + anneau qui tourne (transform GPU,
+   robuste). On neutralise les anciennes animations SVG qui saccadaient au chargement. */
+.loader-wrap{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.loader-ring{position:absolute;inset:0;border-radius:50%;border:4px solid var(--halo);border-top-color:var(--violet);animation:kspin .9s linear infinite;will-change:transform}
+@keyframes kspin{to{transform:rotate(360deg)}}
+#chargement #kairos-loader{width:82px;height:82px}
+#chargement .logo-vortex{animation:none;opacity:1;transform:none}
+#chargement .trainee,#chargement .halo-attente{display:none}
+.charge-marque{text-align:center}
+.charge-nom{font-size:20px;font-weight:700;color:var(--encre);letter-spacing:-.3px;line-height:1.15}
+.charge-slogan{font-size:13px;color:var(--texte2);margin-top:1px}
+
+/* ── responsive ── */
+@media(max-width:980px){
+  header{padding:12px 18px;gap:14px}
+  nav{display:none}
+  body.mode-analyse .page{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 14px 0}
+  body.mode-analyse #bloc-formulaire{position:static;max-height:none}
+  .carr-slide{width:90%}
+  /* les flèches restent sur mobile : plus petites, collées aux bords */
+  .carr-lat{width:38px;height:38px;top:230px}
+  .carr-lat-g{left:2px}
+  .carr-lat-d{right:2px}
+  .deux-col{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+  .kpi{border-right:none;border-bottom:1px solid var(--bordure)}
+  .kpi:last-child{border-bottom:none}
+  .compare{grid-template-columns:1fr}
+  .compare::after{display:none}
+  .nego-opts{grid-template-columns:1fr}
+  .entete-score{flex-direction:column;text-align:center;gap:16px}
+  #hero{padding:40px 20px 36px}
+  #hero h1{font-size:30px;letter-spacing:-.8px}
+  #comment{grid-template-columns:1fr;gap:14px;padding:8px 20px 44px;max-width:520px}
+  .etape:not(:last-child)::after{display:none}
+  .carte{padding:22px 20px}
+  .ligne-barre{grid-template-columns:125px 1fr 88px}
+}
+@media(max-width:640px){
+  .slogan{display:none}
+  .btn-header{padding:8px 13px;font-size:12.5px}
+  #hero h1{font-size:25px;letter-spacing:-.6px;margin:0 0 10px}
+  #hero{padding:18px 20px 14px}
+  #comment{gap:10px;padding:2px 20px 22px}
+  .etape{padding:13px 16px}
+  #hero p{font-size:15px}
+  .duo{grid-template-columns:1fr;gap:0}
+  .bandeau-verdict,.entete-score{padding-left:20px;padding-right:20px}
+  .kpi{padding:16px 20px}
+  /* onglets sur UNE ligne, défilables au doigt (au lieu de 3 lignes empilées) */
+  .carr-nav{gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .carr-nav::-webkit-scrollbar{display:none}
+  .carr-tab{font-size:11.5px;padding:7px 10px;flex:none;white-space:nowrap}
+  /* graphe & tableau : tiennent dans la largeur de l'écran (plus de défilement horizontal) */
+  table.stress{font-size:11px}
+  table.stress th,table.stress td{padding:7px 5px}
+  #bascule-svg{min-width:0;width:100%;height:auto}
+  .defile-x{cursor:zoom-in}
+  .graph-loupe{display:flex}
+  .defile-note{display:block}
+  #tipbox{max-width:calc(100vw - 20px)}
+  #kairos-loader{width:150px;height:150px}
+  footer{text-align:left}
+}
+@media(max-width:480px){
+  h2{font-size:17.5px}
+  .carte{padding:18px 16px}
+  .sous-titre{font-size:12.5px}
+  #hero h1{font-size:23px}
+  .entete-score>div:first-child svg{width:140px !important}
+  .kpi .val{font-size:20px}
+  .nego-opt .pctc{font-size:22px}
+  .verdict-liste li{font-size:13px}
+  .vl-tag{min-width:66px;padding:3px 6px}
+  .carr-pied{gap:12px}
+  #comment{padding-bottom:36px}
+}
+
+/* ── graphique agrandi (mobile) : plein écran, format paysage ── */
+#graph-zoom{position:fixed;inset:0;z-index:120;background:rgba(30,27,51,.94);display:none}
+#graph-zoom.actif{display:block}
+/* position:absolute (et non flex) : la carte NE rétrécit PAS sous la largeur de l'écran
+   -> le graphe pivoté remplit toute la hauteur, donc reste grand et lisible */
+#graph-zoom-inner{position:absolute;top:50%;left:50%;width:94vh;max-width:none;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
+#graph-zoom-inner svg{display:block;width:100%;height:auto;background:var(--surface);border-radius:12px;padding:12px 8px;box-shadow:0 12px 40px rgba(0,0,0,.4);touch-action:none}
+#graph-zoom-close{position:fixed;top:12px;right:12px;z-index:121;width:50px;height:50px;border-radius:50%;background:#fff;border:none;font-size:28px;line-height:1;color:var(--encre);cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-family:inherit}
+#graph-zoom-aide{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:121;max-width:92vw;color:#fff;font-size:11.5px;line-height:1.4;opacity:.85;text-align:center;pointer-events:none}
+</style>
+</head>
+<body>
+
+<div id="chargement" role="status" aria-label="Chargement" style="opacity: 0; display: none;">
+  <div class="loader-wrap">
+    <div class="loader-ring" aria-hidden="true"></div>
+  <svg id="kairos-loader" viewBox="305 172 755 850" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <circle class="halo-attente" cx="682" cy="597" r="368" stroke-width="7"></circle>
+    <circle class="trainee t1" cx="682" cy="597" r="305" stroke-width="13" stroke-dasharray="570 1350"></circle>
+    <circle class="trainee t2" cx="682" cy="597" r="248" stroke-width="9" stroke-dasharray="430 1140"></circle>
+    <g class="logo-vortex">
+      <g transform="translate(0,1254) scale(0.1,-0.1)" fill="#5646C6" stroke="none">
+        <path d="M6000 9716 c-413 -60 -763 -267 -1008 -594 -123 -165 -222 -383 -267
+-592 -22 -103 -31 -346 -16 -451 17 -118 46 -226 88 -332 l37 -91 14 35 c55
+127 112 237 167 319 254 380 736 671 1175 709 142 12 267 -1 424 -45 201 -56
+280 -44 466 75 135 87 324 172 432 195 l27 6 -21 38 c-99 170 -277 363 -436
+470 -179 122 -390 209 -599 247 -122 22 -365 28 -483 11z m824 -700 c97 -40
+111 -173 24 -226 -125 -76 -256 78 -162 190 21 25 61 45 97 49 4 1 22 -5 41
+-13z"></path>
+        <path d="M7490 8857 c-158 -58 -442 -234 -575 -358 -19 -17 -54 -34 -95 -44
+-103 -26 -423 -133 -560 -187 -333 -131 -722 -346 -960 -531 -91 -71 -91 -71
+-30 -46 114 45 329 110 455 136 114 23 154 27 325 27 225 1 304 -11 465 -75
+289 -113 490 -350 557 -659 29 -134 29 -337 -1 -477 -67 -318 -250 -626 -559
+-940 -59 -60 -231 -222 -382 -359 -556 -503 -795 -752 -1017 -1059 -198 -274
+-338 -542 -393 -751 -15 -58 -17 -81 -9 -91 16 -18 689 -19 707 -1 9 9 12 124
+12 455 l0 442 93 62 c50 34 211 144 357 243 145 100 284 193 309 208 54 32 47
+35 231 -90 69 -47 222 -150 340 -230 118 -80 230 -156 248 -169 l32 -24 0
+-443 c0 -330 3 -445 12 -454 17 -17 519 -17 536 0 17 17 15 226 -3 329 -80
+460 -354 846 -815 1148 -52 35 -97 65 -99 67 -2 2 40 50 95 106 177 184 298
+351 403 558 202 397 257 795 164 1185 -51 218 -137 400 -283 605 -127 178
+-168 249 -197 337 -84 263 68 494 397 602 136 45 209 55 770 100 69 6 179 15
+245 21 66 6 282 24 480 41 703 59 770 66 745 72 -94 25 -714 129 -1015 171
+-254 35 -691 84 -815 91 -94 5 -112 4 -170 -18z"></path>
+        <path d="M5704 7650 c-455 -47 -913 -361 -1187 -815 -317 -523 -444 -1228
+-352 -1951 46 -366 178 -834 318 -1132 l25 -54 64 134 c165 343 392 681 694
+1033 137 160 225 254 589 625 272 278 375 398 497 580 261 391 346 775 239
+1088 -85 247 -286 421 -552 476 -97 20 -234 27 -335 16z"></path>
+      </g>
+    </g>
+  </svg>
+  </div>
+  <div class="charge-marque">
+    <div class="charge-nom">Kairos Viager</div>
+    <div class="charge-slogan">Le bon choix, au bon moment</div>
+  </div>
+  <div id="chargement-texte">Installation du moteur actuariel…</div>
+  <div class="note">Le moteur de calcul (tables INSEE, ventes réelles) se charge dans votre navigateur : rien de ce que vous saisissez ne quitte votre appareil.</div>
+</div>
+
+<header>
+  <div class="logo-bloc">
+    <span class="logo" id="logo-accueil" role="button" tabindex="0" title="Revenir à l&#39;accueil"><svg width="22" height="26" viewBox="405 272 555 650" aria-hidden="true">
+      <use href="#kairos-logo-officiel"></use>
+    </svg>Kairos Viager</span>
+    <span class="slogan">Le bon choix, au bon moment</span>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="kairos-logo-officiel">
+        <g transform="translate(0,1254) scale(0.1,-0.1)" fill="#5646C6" stroke="none">
+          <path d="M6000 9716 c-413 -60 -763 -267 -1008 -594 -123 -165 -222 -383 -267
+-592 -22 -103 -31 -346 -16 -451 17 -118 46 -226 88 -332 l37 -91 14 35 c55
+127 112 237 167 319 254 380 736 671 1175 709 142 12 267 -1 424 -45 201 -56
+280 -44 466 75 135 87 324 172 432 195 l27 6 -21 38 c-99 170 -277 363 -436
+470 -179 122 -390 209 -599 247 -122 22 -365 28 -483 11z m824 -700 c97 -40
+111 -173 24 -226 -125 -76 -256 78 -162 190 21 25 61 45 97 49 4 1 22 -5 41
+-13z"></path>
+          <path d="M7490 8857 c-158 -58 -442 -234 -575 -358 -19 -17 -54 -34 -95 -44
+-103 -26 -423 -133 -560 -187 -333 -131 -722 -346 -960 -531 -91 -71 -91 -71
+-30 -46 114 45 329 110 455 136 114 23 154 27 325 27 225 1 304 -11 465 -75
+289 -113 490 -350 557 -659 29 -134 29 -337 -1 -477 -67 -318 -250 -626 -559
+-940 -59 -60 -231 -222 -382 -359 -556 -503 -795 -752 -1017 -1059 -198 -274
+-338 -542 -393 -751 -15 -58 -17 -81 -9 -91 16 -18 689 -19 707 -1 9 9 12 124
+12 455 l0 442 93 62 c50 34 211 144 357 243 145 100 284 193 309 208 54 32 47
+35 231 -90 69 -47 222 -150 340 -230 118 -80 230 -156 248 -169 l32 -24 0
+-443 c0 -330 3 -445 12 -454 17 -17 519 -17 536 0 17 17 15 226 -3 329 -80
+460 -354 846 -815 1148 -52 35 -97 65 -99 67 -2 2 40 50 95 106 177 184 298
+351 403 558 202 397 257 795 164 1185 -51 218 -137 400 -283 605 -127 178
+-168 249 -197 337 -84 263 68 494 397 602 136 45 209 55 770 100 69 6 179 15
+245 21 66 6 282 24 480 41 703 59 770 66 745 72 -94 25 -714 129 -1015 171
+-254 35 -691 84 -815 91 -94 5 -112 4 -170 -18z"></path>
+          <path d="M5704 7650 c-455 -47 -913 -361 -1187 -815 -317 -523 -444 -1228
+-352 -1951 46 -366 178 -834 318 -1132 l25 -54 64 134 c165 343 392 681 694
+1033 137 160 225 254 589 625 272 278 375 398 497 580 261 391 346 775 239
+1088 -85 247 -286 421 -552 476 -97 20 -234 27 -335 16z"></path>
+        </g>
+      </g>
+    </defs>
+  </svg>
+  <button class="btn-header" id="btn-header-cta" type="button" style="margin-left:auto">Analyser mon projet</button>
+</header>
+
+<section id="hero">
+  <div class="badge-hero">Gratuit · sans inscription · vos données restent sur votre appareil</div>
+  <h1>Ce projet de viager est-il un bon investissement&nbsp;?</h1>
+  <p>Calculez-le maintenant&nbsp;!</p>
+  <div class="cta-ligne">
+    <button class="btn-hero" id="btn-hero-cta" type="button">Analyser mon projet</button>
+    <span class="duree">≈ 2 minutes</span>
+  </div>
+</section>
+
+<div id="comment">
+  <div class="etape"><div class="et-num">1</div><div><div class="ti">Recopiez l'annonce</div><div class="tx">Code postal, surface, bouquet, rente.</div></div></div>
+  <div class="etape"><div class="et-num">2</div><div><div class="ti">Le calcul tourne chez vous</div><div class="tx">10 000 simulations, données publiques.</div></div></div>
+  <div class="etape"><div class="et-num">3</div><div><div class="ti">Décidez, ou négociez</div><div class="tx">Verdict clair et arguments chiffrés.</div></div></div>
+</div>
+
+<div class="page">
+
+  <!-- ═══ FORMULAIRE — volet unique ═══ -->
+  <div id="bloc-formulaire">
+    <div class="carte form" id="formulaire">
+      <h2>L'annonce à analyser</h2>
+      <p class="sous-titre">Recopiez ce que dit l'annonce : deux minutes suffisent. Modifiez un champ à tout moment puis relancez l'analyse.</p>
+
+      <div class="section-form">
+        <h3>Le bien</h3>
+        <label>Code postal <span class="obl">*</span></label>
+        <input id="cp" placeholder="ex : 44000" inputmode="numeric">
+        <div class="duo">
+          <div><label>Type <span class="obl">*</span></label><select id="type-bien"><option value="appartement">Appartement</option><option value="maison">Maison</option></select></div>
+          <div><label>Surface habitable (m²) <span class="obl">*</span><button class="aide" aria-label="explication" data-tip="&lt;b&gt;Surface habitable uniquement&lt;/b&gt;&lt;br&gt;La surface de la maison ou de l&#39;appartement, hors terrain, garage et dépendances. L&#39;estimation s&#39;appuie sur le prix au m² bâti des ventes réelles du secteur (DVF) : le terrain n&#39;y est pas valorisé. Si le terrain a une vraie valeur, indiquez plutôt la valeur du bien dans le champ dédié ci-dessous."></button></label><input id="surface" placeholder="ex : 62" inputmode="decimal"></div>
+        </div>
+        <div class="duo">
+          <div><label>Nombre de pièces</label><select id="pieces"><option value="0">Je ne sais pas</option><option value="1">1 (studio)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12 et plus</option></select></div>
+          <div><label>État du bien</label><select id="etat"><option value="inconnu">Je ne sais pas</option><option>À rénover</option><option>Travaux</option><option>Correct</option><option>Bon</option><option>Neuf</option></select></div>
+        </div>
+        <label>DPE</label>
+        <select id="dpe"><option value="inconnu">Je ne sais pas</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+        <label>Travaux à prévoir · optionnel</label>
+        <div class="curseur-ligne">
+          <input type="range" id="travaux" min="0" max="500000" step="5000" value="0" style="flex:1">
+          <output id="travaux-val">0 €</output>
+        </div>
+        <label>Valeur du bien si vous la connaissez · optionnel<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Estimation croisée&lt;/b&gt;&lt;br&gt;Si vous indiquez une valeur (estimation d&#39;agence, avis de valeur…), le calcul l&#39;utilise, mais l&#39;outil calcule AUSSI la valeur d&#39;après les ventes réelles du secteur (DVF) et vous signale tout écart important entre les deux. Pour une maison avec un terrain significatif, ce champ est le bon endroit pour en tenir compte : l&#39;estimation au m² ne valorise que le bâti."></button></label>
+        <input id="vv-user" placeholder="Sinon estimée sur les ventes réelles du secteur" inputmode="numeric">
+      </div>
+
+      <div class="section-form">
+        <h3>Ce que propose l'annonce</h3>
+        <label>Type de viager<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Les formes de viager couvertes&lt;/b&gt;&lt;br&gt;&lt;b&gt;Occupé&lt;/b&gt; : le vendeur reste dans le bien (le cas le plus courant, ~90 % du marché). &lt;b&gt;Libre&lt;/b&gt; : vous disposez du bien dès la vente. &lt;b&gt;À terme&lt;/b&gt; : les paiements durent un nombre d&#39;années fixé à l&#39;avance, sans aléa de durée. &lt;b&gt;Viager sans rente&lt;/b&gt; (dit aussi « nue-propriété ») : indiquez la rente à 0, tout se joue alors sur le bouquet."></button></label>
+        <select id="type-viager"><option value="occupe">Occupé : le vendeur reste dans le bien</option><option value="libre">Libre : vous disposez du bien dès la vente</option><option value="a_terme">À terme : durée de paiement fixée</option></select>
+        <div class="duo">
+          <div><label>Bouquet (€) <span class="obl">*</span></label><input id="bouquet" placeholder="versé à la signature" inputmode="numeric"></div>
+          <div><label>Rente mensuelle (€) <span class="obl">*</span></label><input id="rente" placeholder="0 si viager sans rente" inputmode="numeric"></div>
+        </div>
+        <div class="duo">
+          <div><label>Frais d'agence<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Inclus ou non dans le bouquet ?&lt;/b&gt;&lt;br&gt;Beaucoup d&#39;annonces affichent un bouquet « FAI » (frais d&#39;agence inclus) ; d&#39;autres les ajoutent en plus. S&#39;ils ne sont pas inclus, ils augmentent votre mise de départ : indiquez leur montant et le calcul les intègre au coût total, au rendement et au point de bascule. En cas de doute, demandez à l&#39;agence avant de signer."></button></label>
+          <select id="frais-agence"><option value="inconnu">Je ne sais pas</option><option value="inclus">Inclus dans le bouquet</option><option value="non">Non inclus (à ajouter)</option></select></div>
+          <div id="bloc-frais-agence" style=""><label>Montant des frais d'agence (€)</label><input id="frais-agence-montant" placeholder="ex : 12 000" inputmode="numeric"></div>
+        </div>
+        <div id="bloc-terme" style="display:none">
+          <label>Durée « à terme » (années)</label><input id="duree-terme" value="15" inputmode="numeric">
+        </div>
+        <div class="duo">
+          <div><label>Indexation rente (%/an)</label><input id="indexation" value="1,0" inputmode="decimal"></div>
+          <div><label>Qui paie la taxe foncière ?</label>
+          <select id="taxe"><option value="inconnu">Je ne sais pas encore</option><option value="vendeur">Le vendeur</option><option value="acheteur">Moi (acheteur)</option></select></div>
+        </div>
+      </div>
+
+      <div class="section-form">
+        <h3>Le ou les vendeurs</h3>
+        <div class="duo">
+          <div><label>Nombre de vendeurs</label><select id="nb-tetes"><option value="1">1</option><option value="2">2 (couple)</option></select></div>
+          <div id="bloc-reversion" style="display:none"><label>Rente après le 1ᵉʳ décès<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Réversion : librement fixée dans l&#39;acte&lt;/b&gt;&lt;br&gt;Aucune loi n&#39;impose de taux : c&#39;est une clause du contrat de vente. La réversion à 100 % (rente intégralement maintenue au conjoint survivant) est le cas le plus courant en viager ; un taux réduit (50, 60, 80 %) peut être stipulé et abaisse la rente initiale."></button></label><select id="reversion"><option value="1.0">Maintenue à 100 % (le plus courant)</option><option value="0.8">Réduite à 80 %</option><option value="0.6">Réduite à 60 %</option><option value="0.5">Réduite à 50 %</option></select></div>
+        </div>
+        <div class="duo">
+          <div><label>Âge <span class="obl">*</span></label><input id="age1" placeholder="ex : 78" inputmode="numeric"></div>
+          <div><label>Sexe <span class="obl">*</span></label><select id="sexe1"><option value="F">Femme</option><option value="H">Homme</option></select></div>
+        </div>
+        <div class="duo" id="bloc-tete2" style="display:none">
+          <div><label>Âge (2ᵉ vendeur)</label><input id="age2" placeholder="ex : 80" inputmode="numeric"></div>
+          <div><label>Sexe (2ᵉ vendeur)</label><select id="sexe2"><option value="H">Homme</option><option value="F">Femme</option></select></div>
+        </div>
+      </div>
+
+      <div class="section-form">
+        <details>
+          <summary>Réglages avancés</summary>
+          <div class="duo">
+            <div><label>Taux d'actualisation<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Taux d&#39;actualisation, en clair&lt;/b&gt;&lt;br&gt;Un euro versé dans 10 ans vaut moins qu&#39;un euro versé aujourd&#39;hui : les prix augmentent (inflation) et cet argent aurait pu être placé entre-temps. Ce taux sert à convertir toutes les rentes futures en euros d&#39;aujourd&#39;hui, pour pouvoir les additionner correctement.&lt;br&gt;En pratique : laissez 4 %, c&#39;est la convention des barèmes professionnels."></button></label><select id="taux"><option value="0.03">3 %</option><option value="0.04" selected="">4 %</option><option value="0.05">5 %</option></select></div>
+            <div><label>Revalorisation du bien (%/an)<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Revalorisation du bien&lt;/b&gt;&lt;br&gt;Hypothèse d&#39;évolution annuelle de la valeur du bien jusqu&#39;à la fin de l&#39;opération. 0 % (défaut) = calcul prudent : le bien est compté à sa valeur d&#39;aujourd&#39;hui. Mettre 2-3 % améliore mécaniquement le rendement affiché, mais c&#39;est un pari sur le marché immobilier, d&#39;où la mention « spéculatif »."></button></label><select id="reval"><option value="0" selected="">0 % (prudent)</option><option value="1">1 %</option><option value="2">2 %</option><option value="3">3 % (spéculatif)</option></select></div>
+          </div>
+        </details>
+        <div style="font-size:11.5px;color:var(--texte3);margin-top:12px"><span class="obl">*</span> champs obligatoires (le code postal peut être remplacé par la valeur du bien) · Le calcul s'exécute entièrement dans votre navigateur.</div>
+        <button class="btn" id="btn-analyser">Analyser mon projet</button>
+        <button class="btn btn-secondaire" id="btn-reset" type="button">Analyser un autre projet</button>
+        <div id="erreurs" style="display: block;">• Champ obligatoire * : code postal (5 chiffres), ou indiquez la valeur du bien.<br>• Champ obligatoire * : surface habitable (entre 9 et 500 m²).<br>• Champ obligatoire * : bouquet (0 accepté).<br>• Champ obligatoire * : rente mensuelle (0 accepté si bouquet seul).<br>• Champ obligatoire * : âge du vendeur, entre 60 et 104 ans (limites des tables INSEE).<br>• Secteur absent du référentiel : indiquez la valeur du bien.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ RÉSULTATS — carrousel des 5 indicateurs + 2 cartes fixes ═══ -->
+  <div id="resultats">
+
+    <div id="carrousel">
+      <div class="carr-nav" role="tablist" aria-label="Indicateurs de l&#39;analyse">
+        <button class="carr-tab actif" type="button" role="tab" data-slide="0">1 · Score global</button>
+        <button class="carr-tab" type="button" role="tab" data-slide="1">2 · Seuil de l'opération</button>
+        <button class="carr-tab" type="button" role="tab" data-slide="2">3 · Deux méthodes</button>
+        <button class="carr-tab" type="button" role="tab" data-slide="3">4 · Négociation</button>
+        <button class="carr-tab" type="button" role="tab" data-slide="4">5 · Scénarios de durée</button>
+        <button class="carr-tab" type="button" role="tab" data-slide="5">6 · Score en détail</button>
+      </div>
+      <div class="carr-scene">
+      <div class="carr-piste">
+
+    <div class="carr-slide actif">
+    <div class="carte verdict">
+      <div class="bandeau-verdict">Fiabilité de l'investissement</div>
+      <div class="entete-score">
+        <div>
+          <svg viewBox="0 0 200 120" style="width:170px">
+            <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#EEECF9" stroke-width="14" stroke-linecap="round"></path>
+            <path id="jauge-arc" d="" fill="none" stroke="#B07C1A" stroke-width="14" stroke-linecap="round"></path>
+            <text id="jauge-val" x="100" y="84" text-anchor="middle" font-size="34" font-weight="700" fill="#1E1B33" font-family="Instrument Sans">–</text>
+            <text x="100" y="102" text-anchor="middle" font-size="10" fill="#8B88A0" font-family="Instrument Sans">sur 100</text>
+          </svg>
+        </div>
+        <div>
+          <span class="chip chip-att" id="verdict-chip">●</span><button class="aide" aria-label="explication" data-tip="&lt;b&gt;Comment lire ce score ?&lt;/b&gt;&lt;br&gt;Il agrège quatre regards (prix, risque de durée, rendement, fiabilité des données), pondérés 35/30/20/15. Au-dessus de 75 : favorable · 50-74 : à négocier · en dessous de 50 : défavorable en l&#39;état. Le détail est dans la carte « Le score en détail »."></button>
+          <div class="phrase-verdict" id="verdict-phrase"></div>
+          <div class="glossaire">« Prix d'équilibre » = le couple bouquet + rente qui rendrait l'opération neutre pour les deux parties, calculé d'après l'espérance de vie (INSEE) et la valeur du bien.</div>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="lib">Coût total probable<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Coût total probable (médiane)&lt;/b&gt;&lt;br&gt;Bouquet + frais d&#39;acquisition estimés + travaux + toutes les rentes futures, ramenés en euros d&#39;aujourd&#39;hui (actualisation). Calculé sur 10 000 durées de vie simulées : la médiane signifie qu&#39;une fois sur deux le coût réel sera en dessous, une fois sur deux au-dessus. La fourchette « 8 cas sur 10 » va du 10ᵉ au 90ᵉ centile de ces simulations."></button></div><div class="val" id="kpi-cout">–</div><div class="sous" id="kpi-cout-sous"></div></div>
+        <div class="kpi"><div class="lib">Rendement estimé<button class="aide" id="aide-tri" aria-label="explication" data-tip="&lt;b&gt;Le rendement (TRI), simplement&lt;/b&gt;&lt;br&gt;C&#39;est le « taux d&#39;intérêt » équivalent de l&#39;opération : ce que rapporte chaque année l&#39;argent engagé, une fois le bien reçu en contrepartie. Repère : un placement sans risque rapporte ~3 %."></button></div><div class="val" id="kpi-tri">–</div><div class="sous" id="kpi-tri-sous"></div></div>
+        <div class="kpi"><div class="lib">Écart avec le prix d'équilibre<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Écart avec le prix d&#39;équilibre&lt;/b&gt;&lt;br&gt;Le « prix d&#39;équilibre » est l&#39;ensemble bouquet + rente qui équilibrerait le contrat d&#39;après l&#39;espérance de vie (INSEE) et la valeur du bien : personne n&#39;y gagne ni n&#39;y perd. « +33 % au-dessus » = ce que demande l&#39;annonce (bouquet compris) dépasse ce point de référence de 33 %. À savoir : sur le marché réel, la plupart des annonces se négocient SOUS ce prix d&#39;équilibre, d&#39;où la comparaison aux annonces observées."></button></div><div class="val" id="kpi-prime">–</div><div class="sous" id="kpi-prime-sous"></div></div>
+      </div>
+    </div>
+    </div>
+
+    <div class="carr-slide">
+    <div class="carte">
+      <h2>Jusqu'à quand l'opération reste-t-elle favorable ?<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Le point de bascule&lt;/b&gt;&lt;br&gt;La courbe cumule bouquet + frais + travaux + rentes actualisées année après année. Tant qu&#39;elle reste sous la valeur de référence du bien, l&#39;opération est favorable à l&#39;acquéreur. Le point de bascule est la première année où le coût dépasse cette valeur ; il est affiché avec la probabilité que le versement se poursuive jusque-là. Survolez la courbe pour lire le coût cumulé à chaque année."></button></h2>
+      <p class="sous-titre">Chaque année de rente ajoute au coût ; le bien, lui, a une valeur. Le croisement des deux est le seuil de l'opération. <span style="color:var(--texte3)">Survolez la courbe pour le détail année par année.</span></p>
+      <div class="defile-x">
+        <button class="graph-loupe" type="button" aria-label="Agrandir le graphique">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M16 21h3a2 2 0 0 0 2-2v-3M8 21H5a2 2 0 0 1-2-2v-3"></path></svg>
+        </button>
+        <svg id="bascule-svg" viewBox="0 0 860 320" style="width:100%" font-family="Instrument Sans"></svg>
+      </div>
+      <div class="defile-note">Touchez le graphique pour l'agrandir</div>
+      <div class="synthese" id="bascule-phrase"></div>
+    </div>
+    </div>
+
+    <div class="carr-slide">
+    <div class="carte">
+      <h2>Deux méthodes, deux lectures<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Pourquoi deux blocs ?&lt;/b&gt;&lt;br&gt;D&#39;abord le modèle Kairos : 10 000 durées de vie simulées (Monte Carlo) + valeur du bien estimée sur les ventes réelles (DVF) + comparaison aux annonces observées. En dessous, le calcul classique du viager (type barème Daubry) : un calcul déterministe sur l&#39;espérance de vie moyenne, qui donne UN chiffre. Le chiffre unique du barème cache la dispersion que le modèle révèle."></button></h2>
+      <p class="sous-titre">Ce que révèle la donnée, et ce que dit le calcul classique.</p>
+      <div class="compare">
+        <div class="methode data">
+          <div class="titre-m">Modèle Kairos<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Pourquoi ce modèle voit plus loin&lt;/b&gt;&lt;br&gt;1) Méthode de &lt;b&gt;Monte Carlo&lt;/b&gt; : au lieu de supposer une durée unique, le modèle tire 10 000 durées de vie possibles dans les tables INSEE et rejoue l&#39;opération à chaque fois, d&#39;où une fourchette de coût et une vraie probabilité de risque, pas un chiffre isolé.&lt;br&gt;2) La valeur du bien vient des ventes réelles du secteur (DVF), pas d&#39;une estimation d&#39;agence.&lt;br&gt;3) Le prix est situé parmi les annonces réellement observées sur le marché du viager."></button></div>
+          <div class="mention-m">Le modèle data avancé de prédiction</div>
+          <div class="ligne-m"><span>Durée retenue<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Une distribution, pas un chiffre&lt;/b&gt;&lt;br&gt;Sur 10 000 simulations : 1 fois sur 10 l&#39;occupation est plus courte que la borne basse, 1 fois sur 10 plus longue que la borne haute. C&#39;est cette dispersion que le barème classique ignore."></button></span><b id="mod-duree">–</b></div>
+          <div class="ligne-m"><span>Coût de l'opération<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Ce que compte notre modèle&lt;/b&gt;&lt;br&gt;Les mêmes composantes que le calcul classique (bouquet + frais d&#39;acquisition + travaux + rentes indexées et actualisées), mais recalculées sur &lt;b&gt;10 000 durées de vie simulées&lt;/b&gt; (méthode de Monte Carlo). Le chiffre affiché est la médiane : une fois sur deux le coût réel sera en dessous, une fois sur deux au-dessus."></button></span><b id="mod-cout">–</b></div>
+          <div class="ligne-m"><span>Fourchette de coût<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Comment lire cette fourchette ?&lt;/b&gt;&lt;br&gt;Le modèle rejoue l&#39;opération sur 10 000 durées de vie possibles. Dans 8 cas sur 10, le coût final tombe entre ces deux bornes ; 1 cas sur 10 en dessous (occupation courte), 1 cas sur 10 au-dessus (occupation longue). Ce n&#39;est pas une estimation « au pif » : chaque borne vient des tables de survie de l&#39;INSEE."></button></span><b id="mod-fourchette">–</b></div>
+          <div class="ligne-m"><span>Risque de payer plus que le bien<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Probabilité de dépassement&lt;/b&gt;&lt;br&gt;Part des 10 000 simulations où le coût total actualisé dépasse la valeur de référence du bien (valeur occupée pour un viager occupé). C&#39;est le vrai « risque de longévité » de l&#39;acheteur, invisible dans un calcul au barème."></button></span><b id="mod-risque">–</b></div>
+          <div class="ligne-m"><span>Repère de négociation<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Position marché&lt;/b&gt;&lt;br&gt;Où se situe cette annonce parmi les annonces comparables observées (comparées au même barème). Complète la rente d&#39;équilibre : le marché réel se négocie souvent SOUS l&#39;équilibre actuariel."></button></span><b id="mod-marche">–</b></div>
+        </div>
+        <div class="methode">
+          <div class="titre-m">Barème actuariel <span class="tag tag-pro">calcul classique</span><button class="aide" aria-label="explication" data-tip="&lt;b&gt;Le calcul classique&lt;/b&gt;&lt;br&gt;C&#39;est la méthode des barèmes professionnels (Daubry et équivalents) : espérance de vie moyenne INSEE + taux d&#39;actualisation, sans simulation. Reconstruite ici sur les tables générationnelles publiques T2 : mêmes principes, coefficients non identiques au barème commercial."></button></div>
+          <div class="mention-m mention-pro">La méthode traditionnelle, en comparaison</div>
+          <div class="ligne-m"><span>Durée retenue<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Espérance de vie résiduelle&lt;/b&gt;&lt;br&gt;Nombre d&#39;années restantes attendu pour une personne de cet âge et ce sexe (tables INSEE par génération). Ce n&#39;est PAS « espérance de vie à la naissance − âge » : avoir déjà atteint cet âge fait remonter l&#39;âge de décès attendu. Ex : une femme de 78 ans a encore ~13 ans devant elle (décès attendu vers 91 ans). Si 2 vendeurs : espérance jointe, jusqu&#39;au dernier décès."></button></span><b id="bar-duree">–</b></div>
+          <div class="ligne-m"><span>Coût de l'opération<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Ce que compte le calcul classique&lt;/b&gt;&lt;br&gt;Bouquet + frais d&#39;acquisition estimés + travaux éventuels + rentes (indexées puis actualisées), versées sur UNE durée unique : l&#39;espérance de vie moyenne. Un seul scénario, donc un seul chiffre, sans fourchette ni mesure de risque."></button></span><b id="bar-cout">–</b></div>
+          <div class="ligne-m"><span>Fourchette de coût<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Pourquoi « aucune » ?&lt;/b&gt;&lt;br&gt;Le barème suppose que le vendeur vit exactement son espérance de vie : il produit donc un chiffre unique, sans fourchette. C&#39;est sa limite principale : la durée réelle, elle, est incertaine."></button></span><b class="m-norm">aucune (un seul chiffre)</b></div>
+          <div class="ligne-m"><span>Risque de payer plus que le bien</span><b class="m-norm">non calculé</b></div>
+          <div class="ligne-m"><span>Repère de négociation<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Rente d&#39;équilibre&lt;/b&gt;&lt;br&gt;La rente mensuelle qui rendrait le contrat neutre au barème, compte tenu du bouquet demandé : (valeur occupée − bouquet) ÷ facteur d&#39;annuité. Comparer à la rente demandée donne la marge de négociation."></button></span><b id="bar-rente">–</b></div>
+        </div>
+      </div>
+      <div class="lecture-compare" id="compare-phrase"></div>
+    </div>
+    </div>
+
+    <div class="carr-slide">
+      <div class="carte">
+        <h2>Comment négocier<button class="aide" aria-label="explication" data-tip="&lt;b&gt;D&#39;où viennent ces cibles ?&lt;/b&gt;&lt;br&gt;Chaque levier ramène le contrat à l&#39;équilibre actuariel (ni gagnant ni perdant au barème), en ne touchant qu&#39;un seul terme à la fois : la rente à bouquet inchangé, ou le bouquet à rente inchangée. Toute combinaison intermédiaire est possible : base de discussion objectivée, pas une promesse d&#39;acceptation par le vendeur."></button></h2>
+        <p class="sous-titre">Deux leviers pour se rapprocher du prix d'équilibre, un seul à la fois.</p>
+        <div id="nego"></div>
+      </div>
+    </div>
+
+    <div class="carr-slide">
+      <div class="carte">
+        <h2><span id="stress-titre">Si l'occupation se prolonge</span><button class="aide" aria-label="explication" data-tip="&lt;b&gt;Scénarios de durée&lt;/b&gt;&lt;br&gt;Trois durées fixées à l&#39;avance, avec le coût total et le rendement associés. Ces scénarios complètent la simulation (qui teste 10 000 durées) : ils répondent à la question concrète « et si cela durait N ans ? »."></button></h2>
+        <p class="sous-titre" id="stress-sous-titre">Trois durées possibles, pour se projeter concrètement.</p>
+        <table class="stress">
+          <thead><tr><th>Scénario</th><th>Durée</th><th>Coût total</th><th>Rendement<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Comment est calculé ce rendement ?&lt;/b&gt;&lt;br&gt;Pour chaque durée N : le TRI est le taux annuel qui rend équivalents, en euros d&#39;aujourd&#39;hui, tout ce que vous versez (bouquet + frais + travaux + rentes sur N années) et ce que vous recevez (le bien, compté prudemment à sa valeur actuelle). Repère : un placement sans risque rapporte ~3 % ; en dessous de 2 % (rouge), l&#39;opération ne rémunère pas le risque."></button></th></tr></thead>
+          <tbody id="stress-corps"></tbody>
+        </table>
+        <div style="font-size:12px;color:var(--texte2);margin-top:10px">Calcul prudent : le bien est compté à sa valeur d'aujourd'hui (modifiable dans les réglages, signalé comme hypothèse spéculative).</div>
+      </div>
+    </div>
+
+    <div class="carr-slide">
+      <div class="carte">
+        <h2>Le score en détail<button class="aide" aria-label="explication" data-tip="&lt;b&gt;Les quatre regards&lt;/b&gt;&lt;br&gt;&lt;b&gt;Prix&lt;/b&gt; (35 %) : position de la rente dans les annonces observées.&lt;br&gt;&lt;b&gt;Risque de durée&lt;/b&gt; (30 %) : probabilité de dépasser la valeur du bien + largeur de la fourchette.&lt;br&gt;&lt;b&gt;Rendement&lt;/b&gt; (20 %) : TRI médian sur une grille 0-8 %.&lt;br&gt;&lt;b&gt;Fiabilité&lt;/b&gt; (15 %) : qualité des données disponibles (ventes du secteur, DPE, état…)."></button></h2>
+        <p class="sous-titre">Quatre regards, un score.</p>
+        <div id="indices"></div>
+      </div>
+    </div>
+
+      </div>
+      <button class="carr-lat carr-lat-g" id="carr-prec-lat" type="button" aria-label="Indicateur précédent">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <button class="carr-lat carr-lat-d" id="carr-suiv-lat" type="button" aria-label="Indicateur suivant">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      </div>
+      <div class="carr-pied">
+        <button class="carr-fleche" id="carr-prec" type="button" aria-label="Indicateur précédent">←</button>
+        <span class="carr-compte" id="carr-compte">1 / 5</span>
+        <button class="carr-fleche" id="carr-suiv" type="button" aria-label="Indicateur suivant">→</button>
+      </div>
+    </div>
+
+    <div class="carte">
+      <h2>À vérifier avant de signer</h2>
+      <p class="sous-titre">Ces points ne notent pas l'annonce : ils protègent votre achat.</p>
+      <div id="alertes"></div>
+    </div>
+
+    <div class="carte">
+      <h2>Nos hypothèses, en toute transparence</h2>
+      <div class="hypotheses" id="hypotheses"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- graphique agrandi (mobile) : plein écran paysage + croix de fermeture -->
+<div id="graph-zoom" role="dialog" aria-modal="true" aria-label="Graphique agrandi">
+  <button id="graph-zoom-close" type="button" aria-label="Fermer">×</button>
+  <div id="graph-zoom-inner"></div>
+  <div id="graph-zoom-aide">Glissez le doigt sur la courbe pour lire le coût, année par année</div>
+</div>
+
+<footer>Kairos Viager · prototype de recherche (Consulting Project EPITECH DIGI5, 2026) · Calculs exécutés localement dans votre navigateur (aucune donnée transmise) · Sources : DVF (DGFiP), tables générationnelles INSEE, zonage ABC · Ceci n'est ni un conseil en investissement, ni un avis juridique.</footer>
+
+<div id="tipbox" style="display: none;"></div>
+
+<!-- ?v= : cache-busting — incrémenter à chaque modification d'app.js pour
+     éviter qu'un navigateur ne serve une version en cache avec le HTML neuf -->
+<script src="./Kairos Viager _ ce projet de viager est-il un bon investissement __files/app.js.téléchargement"></script>
+
+
+</body></html>
